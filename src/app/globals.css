@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Krili Design System — Design Tokens (Tailwind v4 @theme) */
+
+/* --- Krili brand primitives (Forest & Emerald) --- */
+:root {
+  --krili-forest: rgb(20, 69, 47);
+  --krili-emerald: rgb(31, 164, 75);
+  --krili-cream: rgb(250, 251, 249);
+  --krili-amber: rgb(224, 168, 59);
+
+  --krili-grad-brand: linear-gradient(
+    135deg,
+    rgb(20, 69, 47) 0%,
+    rgb(31, 164, 75) 100%
+  );
+  --krili-grad-surface: linear-gradient(
+    180deg,
+    rgb(250, 251, 249) 0%,
+    rgb(241, 247, 243) 100%
+  );
+  --krili-grad-payout: linear-gradient(
+    135deg,
+    rgb(31, 164, 75) 0%,
+    rgb(224, 168, 59) 100%
+  );
+}
+
+@theme inline {
+  /* --- Typography --- */
+  --font-sans: var(--font-inter), var(--font-noto-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Brand colors --- */
+  --color-primary: var(--krili-forest);
+  --color-primary-hover: color-mix(in srgb, var(--krili-emerald) 72%, black);
+  --color-primary-soft: #E2F2E8;
+  --color-primary-disabled: #C3D8CA;
+  --color-primary-text: #FFFFFF;
+
+  /* --- Backgrounds & surfaces --- */
+  --color-background: var(--krili-cream);
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F1F6F2;
+  --color-surface-muted: #E7EFE9;
+  --color-surface-dark: #1F2D27;
+
+  /* --- Typography colors --- */
+  --color-text-primary: #1E2B24;
+  --color-text-secondary: #55645B;
+  --color-text-muted: #87948B;
+  --color-text-inverse: #FFFFFF;
+  --color-link: var(--krili-forest);
+
+  /* --- Borders --- */
+  --color-border: #E2E9E4;
+  --color-border-soft: #EDF1EE;
+  --color-border-strong: #CBD6CE;
+
+  /* --- Semantic colors --- */
+  --color-success: var(--krili-emerald);
+  --color-success-soft: #E2F4E9;
+  --color-warning: #8F5E10;
+  --color-warning-soft: #FBF0DA;
+  --color-amber: var(--krili-amber);
+  --color-error: #C74646;
+  --color-error-soft: #FCECEC;
+  --color-info: #3975A8;
+  --color-info-soft: #EAF2F9;
+
+  /* --- Focus ring --- */
+  --color-ring: var(--krili-forest);
+
+  /* --- Border radius --- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-card-hover: 0 4px 16px rgba(30, 43, 36, 0.08);
+  --shadow-dropdown: 0 8px 28px rgba(30, 43, 36, 0.12);
+  --shadow-modal: 0 16px 48px rgba(30, 43, 36, 0.16);
+}
+
+/* Mirror directional icons in RTL without flipping their container */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+:root {
+  --background: var(--krili-cream);
+  --foreground: #1E2B24;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
