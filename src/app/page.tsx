@@ -10,13 +10,15 @@ import {
   Tag,
   Search,
   Calendar,
-  Smartphone,
-  Mic,
   PartyPopper,
   Wrench,
   Camera,
-  Award,
   HandCoins,
+  Tent,
+  Bike,
+  Laptop,
+  Guitar,
+  Speaker,
 } from "lucide-react";
 import { Navbar } from "@/components/krili/navbar";
 import { Footer } from "@/components/krili/footer";
@@ -38,14 +40,14 @@ import { CATEGORY_PRESENTATION } from "@/lib/data";
 import { formatPriceFull } from "@/lib/format";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  photography: Camera,
-  tools: Wrench,
-  events: PartyPopper,
-  camping: MapPin,
-  sports: Award,
-  electronics: Smartphone,
-  music: Mic,
-  party: PartyPopper,
+  camera: Camera,
+  wrench: Wrench,
+  speaker: Speaker,
+  tent: Tent,
+  bike: Bike,
+  laptop: Laptop,
+  guitar: Guitar,
+  "party-popper": PartyPopper,
 };
 
 const TRUST_CUES: {
