@@ -89,7 +89,12 @@ export type TranslationKey =
   | "owner.subhead"
   | "owner.cta"
   | "owner.mockCard.title"
-  | "owner.mockCard.subtitle"
+  | "owner.mockCard.thisMonth"
+  | "owner.mockCard.total"
+  | "owner.item1.label"
+  | "owner.item2.label"
+  | "owner.item3.label"
+  | "owner.item4.label"
   | "trust.title"
   | "trust.subhead"
   | "trust.item1.title"
@@ -103,6 +108,10 @@ export type TranslationKey =
   | "footer.followUs"
   | "footer.contact"
   | "footer.legal"
+  | "footer.social.facebook"
+  | "footer.social.instagram"
+  | "footer.social.x"
+  | "footer.social.linkedIn"
   | "listing.details"
   | "listing.requestRental"
   | "listing.requestSent"
@@ -821,8 +830,13 @@ const en: Translations = {
   "owner.title": "Earn from what you own",
   "owner.subhead": "List your rarely used items and earn extra income from neighbors who need them.",
   "owner.cta": "List your first item",
-  "owner.mockCard.title": "You earned 12,000 DZD this month",
-  "owner.mockCard.subtitle": "Drone · Ladder · Camera · Speaker",
+  "owner.mockCard.title": "You earned",
+  "owner.mockCard.thisMonth": "this month",
+  "owner.mockCard.total": "Total",
+  "owner.item1.label": "Drone",
+  "owner.item2.label": "Ladder",
+  "owner.item3.label": "Camera",
+  "owner.item4.label": "Speaker",
   "trust.title": "Trust and safety",
   "trust.subhead": "Rent directly from owners nearby, with clear daily prices.",
   "trust.item1.title": "Pay the owner directly",
@@ -836,6 +850,10 @@ const en: Translations = {
   "footer.followUs": "Follow us",
   "footer.contact": "Contact us",
   "footer.legal": "Legal",
+  "footer.social.facebook": "Facebook",
+  "footer.social.instagram": "Instagram",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "LinkedIn",
   "listing.details": "Listing details",
   "listing.requestRental": "Request rental",
   "listing.requestSent": "Request sent",
@@ -1510,8 +1528,13 @@ const fr: Translations = {
   "owner.title": "Gagnez avec ce que vous possédez",
   "owner.subhead": "Publiez vos objets rarement utilisés et gagnez un revenu supplémentaire auprès de voisins qui en ont besoin.",
   "owner.cta": "Publier votre premier objet",
-  "owner.mockCard.title": "Vous avez gagné 12 000 DZD ce mois-ci",
-  "owner.mockCard.subtitle": "Drone · Échelle · Appareil photo · Enceinte",
+  "owner.mockCard.title": "Vous avez gagné",
+  "owner.mockCard.thisMonth": "ce mois-ci",
+  "owner.mockCard.total": "Total",
+  "owner.item1.label": "Drone",
+  "owner.item2.label": "Échelle",
+  "owner.item3.label": "Appareil photo",
+  "owner.item4.label": "Enceinte",
   "trust.title": "Confiance et sécurité",
   "trust.subhead": "Louez directement auprès de propriétaires proches, avec des prix journaliers clairs.",
   "trust.item1.title": "Payez le propriétaire directement",
@@ -1525,6 +1548,10 @@ const fr: Translations = {
   "footer.followUs": "Suivez-nous",
   "footer.contact": "Contactez-nous",
   "footer.legal": "Mentions légales",
+  "footer.social.facebook": "Facebook",
+  "footer.social.instagram": "Instagram",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "LinkedIn",
   "listing.details": "Détails de l'annonce",
   "listing.requestRental": "Demander la location",
   "listing.requestSent": "Demande envoyée",
@@ -2199,8 +2226,13 @@ const ar: Translations = {
   "owner.title": "اكسب من ما تملك",
   "owner.subhead": "أضف عناصرك نادر الاستخدام واربح دخلاً إضافيًا من الجيران الذين يحتاجون إليها.",
   "owner.cta": "أضف عنصرك الأول",
-  "owner.mockCard.title": "ربحت 12,000 دج هذا الشهر",
-  "owner.mockCard.subtitle": "طائرة · سُلَّم · كاميرا · مكبر صوت",
+  "owner.mockCard.title": "ربحت",
+  "owner.mockCard.thisMonth": "هذا الشهر",
+  "owner.mockCard.total": "المجموع",
+  "owner.item1.label": "طائرة",
+  "owner.item2.label": "سُلَّم",
+  "owner.item3.label": "كاميرا",
+  "owner.item4.label": "مكبر صوت",
   "trust.title": "الثقة والأمان",
   "trust.subhead": "استأجر مباشرة من مالكين قريبين، بأسعار يومية واضحة.",
   "trust.item1.title": "ادفع للمالك مباشرة",
@@ -2214,6 +2246,10 @@ const ar: Translations = {
   "footer.followUs": "تابعونا",
   "footer.contact": "اتصل بنا",
   "footer.legal": "القانوني",
+  "footer.social.facebook": "فيسبوك",
+  "footer.social.instagram": "إنستغرام",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "لينكد إن",
   "listing.details": "تفاصيل الإعلان",
   "listing.requestRental": "طلب إيجار",
   "listing.requestSent": "تم إرسال الطلب",

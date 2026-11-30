@@ -5,10 +5,8 @@ import * as React from "react";
 import { useLanguage } from "@/lib/hooks/use-language";
 import type { Locale, TranslationKey } from "@/lib/i18n";
 import {
-  Mail,
-  Phone,
-  Globe,
-  Share,
+  X,
+  Share2,
 } from "lucide-react";
 import { Container } from "@/components/krili/container";
 
@@ -50,10 +48,10 @@ const SOCIALS: {
   label: TranslationKey;
   href: string;
 }[] = [
-  { icon: Share, label: "common.share", href: "#" },
-  { icon: Mail, label: "common.email", href: "mailto:hello@krili.local" },
-  { icon: Phone, label: "common.phone", href: "tel:+213000000000" },
-  { icon: Globe, label: "nav.home", href: "/" },
+  { icon: Share2, label: "footer.social.facebook", href: "https://facebook.com/krili" },
+  { icon: Share2, label: "footer.social.instagram", href: "https://instagram.com/krili" },
+  { icon: X, label: "footer.social.x", href: "https://x.com/krili" },
+  { icon: Share2, label: "footer.social.linkedIn", href: "https://linkedin.com/company/krili" },
 ];
 
 const LANGUAGES: { code: Locale; native: string }[] = [
@@ -71,17 +69,21 @@ export function Footer() {
         <div className="pt-10 pb-12 lg:pt-16 lg:pb-20">
           {/* Top: logo, tagline and language switcher */}
           <div className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-12">
-            <Link href="/" className="flex items-center gap-2">
-              <img
-                src="/brand/krili-logo.jpg"
-                alt="Krili"
-                className="h-8 w-auto"
-              />
-              <span className="sr-only">{tx("nav.home")}</span>
-            </Link>
-            <p className="text-white/70 text-sm max-w-[260px] leading-relaxed">
-              {tx("footer.tagline")}
-            </p>
+            <div className="flex flex-col gap-2">
+              <Link href="/" className="flex items-center gap-2">
+                {/* TODO: teammate is replacing krili-logo.jpg with an SVG light variant
+                     for dark backgrounds. When the SVG lands, swap the img src and
+                     remove this CSS-only fallback. */}
+                <img
+                  src="/brand/krili-logo.jpg"
+                  alt="Krili"
+                  className="h-8 w-auto drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+                />
+              </Link>
+              <p className="text-white/70 text-sm leading-relaxed">
+                {tx("footer.tagline")}
+              </p>
+            </div>
 
             <div className="flex items-center gap-2">
               <span className="text-xs text-white/60 uppercase tracking-wider">
@@ -129,7 +131,7 @@ export function Footer() {
                 {tx("footer.followUs")}
               </span>
               <div className="flex gap-3">
-                {SOCIALS.map((social) => (
+                {SOCIALS.filter((s) => s.href).map((social) => (
                   <a
                     key={social.href}
                     href={social.href}

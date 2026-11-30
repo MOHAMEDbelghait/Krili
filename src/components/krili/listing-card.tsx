@@ -7,29 +7,33 @@ import { useLanguage } from "@/lib/hooks/use-language";
 import type { Listing } from "@/lib/supabase/queries";
 import { formatPriceFull } from "@/lib/format";
 
-/** Display-level title normalization: title-case Latin text, leave Arabic as-is. */
-export function capitalizeTitle(title: string, locale: string): string {
-  if (locale === "ar") return title;
-  return title
-    .split(" ")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(" ");
+/**
+ * Sentence case: capitalize only the first character and keep the rest as
+ * the user typed it. Never lowercases acronyms or numbers (e.g. "4K",
+ * "LED"). Arabic text is returned unchanged.
+ */
+export function sentenceCase(title: string, locale: string): string {
+  if (locale === "ar" || !title) return title;
+  return title.charAt(0).toUpperCase() + title.slice(1);
 }
 
 export interface ListingCardProps {
   listing: Listing;
   className?: string;
+  /** Shown only on listings where featured === true (first 1-2 when no flag). */
+  featured?: boolean;
   isFavorite?: boolean;
 }
 
 export function ListingCard({
   listing,
   className,
+  featured = false,
   isFavorite = false,
 }: ListingCardProps) {
   const { tx, locale } = useLanguage();
   const image = listing.imageUrl;
-  const title = capitalizeTitle(listing.title, locale);
+  const title = sentenceCase(listing.title, locale);
 
   return (
     <Link
@@ -54,8 +58,10 @@ export function ListingCard({
           </div>
         )}
 
-        {/* Corner action stack: heart on top, featured badge below. Flips in RTL via start-3/end-3. */}
-        <div className="absolute top-3 z-20 w-full px-3 rtl:ps-3 rtl:pe-3">
+        {/* Corner actions: heart button on top, featured badge below.
+            Logical properties flip the corner in RTL; stacked vertically so
+            they never overlap on small cards. */}
+        <div className="absolute top-3 start-3 z-20 rtl:end-3 rtl:start-auto">
           <button
             type="button"
             aria-label={
@@ -68,9 +74,13 @@ export function ListingCard({
           >
             <Heart className="h-5 w-5" />
           </button>
-          <span className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2 py-0.5 text-[10px] font-semibold text-orange-text shadow-sm">
-            {tx("featured")}
-          </span>
+          {featured && (
+            <span
+              className="mt-2 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2 py-0.5 text-[10px] font-semibold text-orange-text shadow-sm"
+            >
+              {tx("featured")}
+            </span>
+          )}
         </div>
       </div>
 

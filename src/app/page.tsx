@@ -25,6 +25,7 @@ import { ListingCard } from "@/components/krili/listing-card";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/krili/container";
+import { cn } from "@/lib/utils";
 import {
   fetchPublishedListings,
   fetchCategories,
@@ -34,6 +35,7 @@ import {
 import { useLanguage } from "@/lib/hooks/use-language";
 import type { TranslationKey } from "@/lib/i18n";
 import { CATEGORY_PRESENTATION } from "@/lib/data";
+import { formatPriceFull } from "@/lib/format";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   photography: Camera,
@@ -217,14 +219,14 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-16 pb-24 lg:pt-24 lg:pb-32 bg-background">
+      <section className="pt-10 pb-6 lg:pt-16 lg:pb-8 bg-background">
         <Container>
-          <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div className="grid items-start gap-8 lg:gap-12 lg:grid-cols-[1.05fr_1fr]">
             <div className="flex flex-col gap-6">
-              <h1 className="text-display-lg sm:text-display-xl lg:text-display-xl font-bold text-text-primary leading-[1.1] mb-2 text-start">
+              <h1 className="text-[44px] sm:text-[52px] lg:text-[68px] font-bold text-text-primary leading-[1.05] mb-2 text-start">
                 {tx("hero.headline")} <span className="text-emerald">{tx("hero.highlight")}</span>
               </h1>
-              <p className="text-body-large text-text-secondary leading-relaxed max-w-xl">
+              <p className="text-lg sm:text-xl text-text-secondary leading-relaxed max-w-xl">
                 {tx("hero.subhead")}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 w-full">
@@ -246,14 +248,14 @@ export default function LandingPage() {
                 {TRUST_CUES.map((cue) => (
                   <div
                     key={cue.titleKey}
-                    className="flex items-center gap-3 text-sm text-text-secondary"
+                    className="flex items-center gap-3 text-sm text-text-secondary min-w-0"
                   >
                     <cue.icon className="h-5 w-5 shrink-0 text-emerald" />
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <span className="font-semibold text-text-primary">
                         {tx(cue.titleKey)}
                       </span>
-                      <span className="text-[12px] text-text-muted">
+                      <span className="text-sm text-text-muted leading-tight line-clamp-2">
                         {tx(cue.descKey)}
                       </span>
                     </div>
@@ -266,26 +268,32 @@ export default function LandingPage() {
             <div className="relative hidden lg:block">
               <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
                 <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
-                <div className="absolute -bottom-6 -start-4 z-0 w-72 aspect-square rounded-2xl border-4 border-background shadow-card-hover">
+                <div className="absolute -bottom-6 -start-4 z-0 w-[180px] h-[180px] rounded-2xl border-4 border-background shadow-card-hover">
                   <HeroCard image={heroAccent} alt={tx("hero.visualAlt")} />
                 </div>
-                <div className="absolute -bottom-4 -end-4 z-0 w-60 aspect-square rounded-2xl border-4 border-background shadow-card-hover">
+                <div className="absolute -bottom-4 -end-4 z-0 w-[150px] h-[150px] rounded-2xl border-4 border-background shadow-card-hover">
                   <HeroCard image={heroAccent2} alt={tx("hero.visualAlt")} />
                 </div>
               </div>
             </div>
 
-            {/* Mobile hero visual: single stacked card */}
-            <div className="lg:hidden">
-              <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
+            {/* Mobile hero visual: 2 images stacked */}
+            <div className="lg:hidden grid grid-cols-2 gap-3">
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
                 <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
               </div>
+              {heroAccent && (
+                <div className="relative aspect-square rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
+                  <HeroCard image={heroAccent} alt={tx("hero.visualAlt")} />
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Search bar moved into the hero */}
-          <div className="mt-12 lg:mt-16">
+          {/* Search bar elevated into the hero, overlapping bottom edge */}
+          <div className="mt-6 lg:mt-8 relative z-20">
             <SearchBar
+              className="shadow-xl rounded-2xl"
               onSearch={({ q, category, city }) => {
                 const params = new URLSearchParams();
                 if (q) params.set("q", q);
@@ -320,8 +328,8 @@ export default function LandingPage() {
                   href={`/explore?category=${cat.slug}`}
                   className="group flex flex-col items-center gap-3 rounded-xl border border-border bg-surface p-5 text-center transition-all duration-200 hover:border-emerald/50 hover:shadow-card-hover"
                 >
-                  <div className="flex items-center justify-center rounded-full bg-emerald-soft p-3">
-                    <Icon className="h-6 w-6 text-emerald" />
+                  <div className="flex items-center justify-center rounded-full bg-emerald-soft p-3 group-hover:bg-emerald transition-colors">
+                    <Icon className={cn("h-6 w-6 text-emerald group-hover:text-white", "transition-colors")} />
                   </div>
                   <h3 className="text-heading-3 font-semibold text-text-primary leading-tight">
                     {cat.label[locale]}
@@ -353,8 +361,12 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {loading
               ? [1, 2, 3, 4].map((i) => <ListingSkeleton key={i} />)
-              : featured.map((listing) => (
-                  <ListingCard key={listing.id} listing={listing} />
+              : featured.map((listing, i) => (
+                  <ListingCard
+                    key={listing.id}
+                    listing={listing}
+                    featured={i < 2}
+                  />
                 ))}
           </div>
         </Container>
@@ -377,7 +389,7 @@ export default function LandingPage() {
             {HOW_IT_WORKS.map((step, i) => (
               <Card key={step.titleKey} className="p-6 relative z-10">
                 <div className="flex items-center gap-3">
-                  <span className="shrink-0 rounded-full bg-orange-soft px-2.5 py-0.5 text-[12px] font-bold tabular-nums text-orange-text">
+                  <span className="shrink-0 rounded-full bg-orange-soft px-3 py-1 text-[20px] font-bold tabular-nums text-orange-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex items-center justify-center rounded-full bg-emerald-soft p-1.5">
@@ -420,26 +432,41 @@ export default function LandingPage() {
             {/* Benefit mock-up card — HTML/CSS, no image dependency */}
             <div className="relative">
               <div className="relative rounded-2xl border border-white/20 bg-white/10 p-6 shadow-lg backdrop-blur-md">
-                <div className="flex items-center gap-2 mb-3">
+                <div className="flex items-center gap-2 mb-4">
                   <Banknote className="h-5 w-5 text-emerald" />
-                  <span className="font-semibold text-white">
-                    {tx("owner.mockCard.title")}
+                  <span className="text-lg sm:text-xl font-semibold text-white tracking-tight">
+                    {tx("owner.mockCard.title")} <span className="text-orange">{`${formatPriceFull(12000, locale)}`}</span>
+                  </span>
+                  <span className="ml-auto text-xs sm:text-sm text-white/60 uppercase tracking-wider">
+                    {tx("owner.mockCard.thisMonth")}
                   </span>
                 </div>
-                <div className="mt-4 space-y-1.5 text-xs text-white/60">
-                  {tx("owner.mockCard.subtitle")
-                    .split(" · ")
-                    .map((item, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-1.5"
-                      >
-                        <span className="h-5 w-5 rounded-full bg-emerald/20 flex items-center justify-center text-emerald text-[10px] font-bold">
+                <div className="space-y-1.5">
+                  {[
+                    { key: "owner.item1.label", amount: 6000 },
+                    { key: "owner.item2.label", amount: 2400 },
+                    { key: "owner.item3.label", amount: 2600 },
+                    { key: "owner.item4.label", amount: 1000 },
+                  ].map((item, i) => (
+                    <div
+                      key={item.key}
+                      className="flex items-center justify-between gap-3 px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-white/10 bg-white/5"
+                    >
+                      <span className="flex items-center gap-2 text-white/90">
+                        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-orange/20 text-orange text-[10px] font-bold">
                           {i + 1}
                         </span>
-                        {item}
-                      </div>
-                    ))}
+                        {tx(item.key as TranslationKey)}
+                      </span>
+                      <span className="font-semibold text-orange tabular-nums">
+                        {formatPriceFull(item.amount, locale)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center justify-between text-xs sm:text-sm">
+                  <span className="text-white/60 font-medium">{tx("owner.mockCard.total")}</span>
+                  <span className="font-bold text-white tabular-nums">{formatPriceFull(12000, locale)}</span>
                 </div>
               </div>
               {/* Subtle decorative shapes using brand colors */}
