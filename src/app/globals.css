@@ -68,6 +68,11 @@
   --color-primary-disabled: #C3D8CA;
   --color-primary-text: #FFFFFF;
 
+  /* Forest shades (Tailwind: forest-500, forest-600, etc.) */
+  --color-forest-500: var(--krili-forest-500);
+  --color-forest-600: var(--krili-forest-600);
+  --color-forest-700: var(--krili-forest-700);
+
   /* --- Backgrounds & surfaces --- */
   --color-background: var(--krili-offwhite);
   --color-surface: #FFFFFF;

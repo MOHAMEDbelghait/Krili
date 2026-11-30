@@ -65,6 +65,14 @@ export type TranslationKey =
   | "hero.subhead"
   | "hero.primaryCTA"
   | "hero.secondaryCTA"
+  | "hero.highlight"
+  | "hero.trust1.title"
+  | "hero.trust1.desc"
+  | "hero.trust2.title"
+  | "hero.trust2.desc"
+  | "hero.trust3.title"
+  | "hero.trust3.desc"
+  | "hero.visualAlt"
   | "categories.title"
   | "categories.subtitle"
   | "featured.title"
@@ -80,6 +88,8 @@ export type TranslationKey =
   | "owner.title"
   | "owner.subhead"
   | "owner.cta"
+  | "owner.mockCard.title"
+  | "owner.mockCard.subtitle"
   | "trust.title"
   | "trust.subhead"
   | "trust.item1.title"
@@ -90,6 +100,9 @@ export type TranslationKey =
   | "trust.item3.description"
   | "footer.tagline"
   | "footer.rights"
+  | "footer.followUs"
+  | "footer.contact"
+  | "footer.legal"
   | "listing.details"
   | "listing.requestRental"
   | "listing.requestSent"
@@ -781,10 +794,18 @@ const en: Translations = {
   "city": "City",
   "cityPlaceholder": "City or neighborhood",
   "whatAreYouLookingFor": "What are you looking for?",
-  "hero.headline": "Need something? Rent it nearby.",
+  "hero.headline": "Need something?",
   "hero.subhead": "Discover useful items around you and rent them directly from their owners.",
   "hero.primaryCTA": "Explore items",
   "hero.secondaryCTA": "List an item",
+  "hero.highlight": "Rent it nearby.",
+  "hero.trust1.title": "No online payment",
+  "hero.trust1.desc": "Settle with the owner at pickup",
+  "hero.trust2.title": "Prices upfront",
+  "hero.trust2.desc": "Daily rate shown before you request",
+  "hero.trust3.title": "Local owners",
+  "hero.trust3.desc": "Rent from neighbors nearby",
+  "hero.visualAlt": "Rentable items: drone, ladder, camera and speaker",
   "categories.title": "Popular categories",
   "categories.subtitle": "Browse items by category",
   "featured.title": "Featured listings",
@@ -800,6 +821,8 @@ const en: Translations = {
   "owner.title": "Earn from what you own",
   "owner.subhead": "List your rarely used items and earn extra income from neighbors who need them.",
   "owner.cta": "List your first item",
+  "owner.mockCard.title": "You earned 12,000 DZD this month",
+  "owner.mockCard.subtitle": "Drone · Ladder · Camera · Speaker",
   "trust.title": "Trust and safety",
   "trust.subhead": "Rent directly from owners nearby, with clear daily prices.",
   "trust.item1.title": "Pay the owner directly",
@@ -810,6 +833,9 @@ const en: Translations = {
   "trust.item3.description": "Rent from owners in Algiers, Oran, Constantine and beyond.",
   "footer.tagline": "Rent what you need. Share what you own.",
   "footer.rights": "© 2026 Krili. All rights reserved.",
+  "footer.followUs": "Follow us",
+  "footer.contact": "Contact us",
+  "footer.legal": "Legal",
   "listing.details": "Listing details",
   "listing.requestRental": "Request rental",
   "listing.requestSent": "Request sent",
@@ -1461,6 +1487,14 @@ const fr: Translations = {
   "hero.subhead": "Découvrez des objets utiles autour de vous et louez-les directement auprès de leurs propriétaires.",
   "hero.primaryCTA": "Explorer les objets",
   "hero.secondaryCTA": "Publier un objet",
+  "hero.highlight": "Louez-le près de chez vous.",
+  "hero.trust1.title": "Aucun paiement en ligne",
+  "hero.trust1.desc": "Réglez avec le propriétaire lors du retrait",
+  "hero.trust2.title": "Prix affichés",
+  "hero.trust2.desc": "Le tarif journalier s'affiche avant votre demande",
+  "hero.trust3.title": "Propriétaires locaux",
+  "hero.trust3.desc": "Louez auprès de voisins près de chez vous",
+  "hero.visualAlt": "Objets à louer : drone, échelle, appareil photo et enceinte",
   "categories.title": "Catégories populaires",
   "categories.subtitle": "Parcourir les objets par catégorie",
   "featured.title": "Annonces à la une",
@@ -1476,6 +1510,8 @@ const fr: Translations = {
   "owner.title": "Gagnez avec ce que vous possédez",
   "owner.subhead": "Publiez vos objets rarement utilisés et gagnez un revenu supplémentaire auprès de voisins qui en ont besoin.",
   "owner.cta": "Publier votre premier objet",
+  "owner.mockCard.title": "Vous avez gagné 12 000 DZD ce mois-ci",
+  "owner.mockCard.subtitle": "Drone · Échelle · Appareil photo · Enceinte",
   "trust.title": "Confiance et sécurité",
   "trust.subhead": "Louez directement auprès de propriétaires proches, avec des prix journaliers clairs.",
   "trust.item1.title": "Payez le propriétaire directement",
@@ -1486,6 +1522,9 @@ const fr: Translations = {
   "trust.item3.description": "Louez auprès de propriétaires à Alger, Oran, Constantine et ailleurs.",
   "footer.tagline": "Louez ce dont vous avez besoin. Partagez ce que vous possédez.",
   "footer.rights": "© 2026 Krili. Tous droits réservés.",
+  "footer.followUs": "Suivez-nous",
+  "footer.contact": "Contactez-nous",
+  "footer.legal": "Mentions légales",
   "listing.details": "Détails de l'annonce",
   "listing.requestRental": "Demander la location",
   "listing.requestSent": "Demande envoyée",
@@ -2137,6 +2176,14 @@ const ar: Translations = {
   "hero.subhead": "اكتشف العناصر المفيدة حولك واستأجرها مباشرة من ملاكها.",
   "hero.primaryCTA": "استكشف العناصر",
   "hero.secondaryCTA": "أضف عنصرًا",
+  "hero.highlight": "استأجره بالقرب منك.",
+  "hero.trust1.title": "لا دفع عبر الإنترنت",
+  "hero.trust1.desc": "سوِّ مع المالك عند الاستلام",
+  "hero.trust2.title": "أسعار واضحة",
+  "hero.trust2.desc": "يُعرض السعر اليومي قبل إرسال طلبك",
+  "hero.trust3.title": "مالكون محليون",
+  "hero.trust3.desc": "استأجر من جيرانك القريبين",
+  "hero.visualAlt": "عناصر قابلة للإيجار: طائرة وسُلَّم وكاميرا ومكبر صوت",
   "categories.title": "الفئات الشعبية",
   "categories.subtitle": "تصفح العناصر حسب الفئة",
   "featured.title": "الإعلانات المميزة",
@@ -2152,6 +2199,8 @@ const ar: Translations = {
   "owner.title": "اكسب من ما تملك",
   "owner.subhead": "أضف عناصرك نادر الاستخدام واربح دخلاً إضافيًا من الجيران الذين يحتاجون إليها.",
   "owner.cta": "أضف عنصرك الأول",
+  "owner.mockCard.title": "ربحت 12,000 دج هذا الشهر",
+  "owner.mockCard.subtitle": "طائرة · سُلَّم · كاميرا · مكبر صوت",
   "trust.title": "الثقة والأمان",
   "trust.subhead": "استأجر مباشرة من مالكين قريبين، بأسعار يومية واضحة.",
   "trust.item1.title": "ادفع للمالك مباشرة",
@@ -2162,6 +2211,9 @@ const ar: Translations = {
   "trust.item3.description": "استأجر من مالكين في الجزائر ووهران وقسنطينة وغيرها.",
   "footer.tagline": "استأجر ما تحتاجه. شارك ما تملك.",
   "footer.rights": "© 2026 كريلي. جميع الحقوق محفوظة.",
+  "footer.followUs": "تابعونا",
+  "footer.contact": "اتصل بنا",
+  "footer.legal": "القانوني",
   "listing.details": "تفاصيل الإعلان",
   "listing.requestRental": "طلب إيجار",
   "listing.requestSent": "تم إرسال الطلب",

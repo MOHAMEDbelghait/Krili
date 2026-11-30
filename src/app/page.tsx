@@ -2,13 +2,29 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Banknote, MapPin, Tag } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  Banknote,
+  MapPin,
+  Tag,
+  Search,
+  Calendar,
+  Smartphone,
+  Mic,
+  PartyPopper,
+  Wrench,
+  Camera,
+  Award,
+  HandCoins,
+} from "lucide-react";
 import { Navbar } from "@/components/krili/navbar";
 import { Footer } from "@/components/krili/footer";
 import { SearchBar } from "@/components/krili/search-bar";
 import { ListingCard } from "@/components/krili/listing-card";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Container } from "@/components/krili/container";
 import {
   fetchPublishedListings,
   fetchCategories,
@@ -17,20 +33,60 @@ import {
 } from "@/lib/supabase/queries";
 import { useLanguage } from "@/lib/hooks/use-language";
 import type { TranslationKey } from "@/lib/i18n";
-import { CATEGORY_IMAGES } from "@/lib/data";
+import { CATEGORY_PRESENTATION } from "@/lib/data";
 
-const HOW_IT_WORKS: { titleKey: TranslationKey; descKey: TranslationKey }[] = [
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  photography: Camera,
+  tools: Wrench,
+  events: PartyPopper,
+  camping: MapPin,
+  sports: Award,
+  electronics: Smartphone,
+  music: Mic,
+  party: PartyPopper,
+};
+
+const TRUST_CUES: {
+  icon: React.ComponentType<{ className?: string }>;
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+}[] = [
+  {
+    icon: Tag,
+    titleKey: "hero.trust1.title",
+    descKey: "hero.trust1.desc",
+  },
+  {
+    icon: Banknote,
+    titleKey: "hero.trust2.title",
+    descKey: "hero.trust2.desc",
+  },
+  {
+    icon: MapPin,
+    titleKey: "hero.trust3.title",
+    descKey: "hero.trust3.desc",
+  },
+];
+
+const HOW_IT_WORKS: {
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   {
     titleKey: "howItWorks.step1.title",
     descKey: "howItWorks.step1.description",
+    icon: Search,
   },
   {
     titleKey: "howItWorks.step2.title",
     descKey: "howItWorks.step2.description",
+    icon: Calendar,
   },
   {
     titleKey: "howItWorks.step3.title",
     descKey: "howItWorks.step3.description",
+    icon: HandCoins,
   },
 ];
 
@@ -56,23 +112,87 @@ const TRUST_ITEMS: {
   },
 ];
 
+/**
+ * Hero image card with a graceful fallback. Renders the given image via
+ * next/image; if no image is provided or it fails to load, a branded
+ * placeholder is shown so there are never broken image boxes.
+ */
+function HeroCard({
+  image,
+  alt,
+  priority = false,
+}: {
+  image?: string | null;
+  alt: string;
+  priority?: boolean;
+}) {
+  const [error, setError] = React.useState(false);
+  const showImage = Boolean(image) && !error;
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-surface">
+      {showImage ? (
+        <Image
+          fill
+          src={image as string}
+          alt={alt}
+          className="object-cover"
+          sizes="100vw"
+          priority={priority}
+          onError={() => setError(true)}
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center text-text-muted">
+          <MapPin className="h-10 w-10" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Loading skeleton for a listing card, shown while listings are fetched
+ * client-side. Respects prefers-reduced-motion (no pulsing animation then).
+ */
+function ListingSkeleton() {
+  return (
+    <Link href="/explore" className="flex flex-col rounded-2xl border border-border bg-surface overflow-hidden">
+      <div className="aspect-[4/3] bg-surface-soft" />
+      <div className="p-4 flex flex-col gap-3">
+        <div className="h-5 bg-surface-muted rounded w-3/4" />
+        <div className="h-4 bg-surface-muted rounded w-1/2" />
+        <div className="h-5 bg-surface-muted rounded w-3/4 flex gap-1">
+          <div className="h-4 bg-surface-muted rounded w-1/3" />
+          <div className="h-4 bg-surface-muted rounded w-1/4" />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function LandingPage() {
   const { tx, locale } = useLanguage();
   const [listings, setListings] = React.useState<Listing[]>([]);
   const [categories, setCategories] = React.useState<Category[]>([]);
+  const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     let cancelled = false;
+    let pending = 2;
+    const finish = () => {
+      if (!cancelled && --pending === 0) setLoading(false);
+    };
     fetchPublishedListings()
       .then((data) => {
         if (!cancelled) setListings(data);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(finish);
     fetchCategories()
       .then((data) => {
         if (!cancelled) setCategories(data);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(finish);
     return () => {
       cancelled = true;
     };
@@ -82,116 +202,140 @@ export default function LandingPage() {
   const heroImages = featured
     .map((l) => l.imageUrl)
     .filter((url): url is string => Boolean(url));
-  const heroMain = heroImages[0] ?? CATEGORY_IMAGES.photography;
-  const heroAccent = heroImages[1] ?? CATEGORY_IMAGES.tools;
+  const heroMain = heroImages[0] ?? null;
+  const heroAccent = heroImages[1] ?? null;
+  const heroAccent2 = heroImages[2] ?? null;
+
+  /* Merge DB categories with static presentation so the category grid can
+     show 6–8 icon tiles even when the catalog is small. */
+  const dbSlugs = new Set(categories.map((c) => c.slug));
+  const extra = CATEGORY_PRESENTATION.filter((c) => !dbSlugs.has(c.slug));
+  const displayCategories = [...categories, ...extra].slice(0, 8);
 
   return (
     <div className="min-h-full flex flex-col bg-background">
       <Navbar />
 
       {/* Hero */}
-      <section className="px-4 py-14 lg:px-8 lg:py-20">
-        <div className="max-w-7xl mx-auto grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
-          <div>
-            <h1 className="text-display-xl lg:text-display-lg font-semibold text-text-primary leading-[1.15] mb-5 text-start">
-              {tx("hero.headline")}
-            </h1>
-            <p className="text-body-large text-text-secondary leading-relaxed mb-8 max-w-xl">
-              {tx("hero.subhead")}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/explore">
-                <Button size="lg" className="w-full sm:w-auto">
-                  {tx("hero.primaryCTA")}{" "}
-                  <ArrowRight className="rtl-flip ms-2 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/create-listing">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  {tx("hero.secondaryCTA")}
-                </Button>
-              </Link>
+      <section className="pt-16 pb-24 lg:pt-24 lg:pb-32 bg-background">
+        <Container>
+          <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_1fr]">
+            <div className="flex flex-col gap-6">
+              <h1 className="text-display-lg sm:text-display-xl lg:text-display-xl font-bold text-text-primary leading-[1.1] mb-2 text-start">
+                {tx("hero.headline")} <span className="text-emerald">{tx("hero.highlight")}</span>
+              </h1>
+              <p className="text-body-large text-text-secondary leading-relaxed max-w-xl">
+                {tx("hero.subhead")}
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 w-full">
+                <Link href="/explore">
+                  <Button size="lg" className="w-full sm:w-auto">
+                    {tx("hero.primaryCTA")}{" "}
+                    <ArrowRight className="rtl-flip ms-2 h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link href="/create-listing">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                    {tx("hero.secondaryCTA")}
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Trust cues */}
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                {TRUST_CUES.map((cue) => (
+                  <div
+                    key={cue.titleKey}
+                    className="flex items-center gap-3 text-sm text-text-secondary"
+                  >
+                    <cue.icon className="h-5 w-5 shrink-0 text-emerald" />
+                    <div className="flex flex-col">
+                      <span className="font-semibold text-text-primary">
+                        {tx(cue.titleKey)}
+                      </span>
+                      <span className="text-[12px] text-text-muted">
+                        {tx(cue.descKey)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Hero visual: composition of rentable items in overlapping cards */}
+            <div className="relative hidden lg:block">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
+                <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
+                <div className="absolute -bottom-6 -start-4 z-0 w-72 aspect-square rounded-2xl border-4 border-background shadow-card-hover">
+                  <HeroCard image={heroAccent} alt={tx("hero.visualAlt")} />
+                </div>
+                <div className="absolute -bottom-4 -end-4 z-0 w-60 aspect-square rounded-2xl border-4 border-background shadow-card-hover">
+                  <HeroCard image={heroAccent2} alt={tx("hero.visualAlt")} />
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile hero visual: single stacked card */}
+            <div className="lg:hidden">
+              <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
+                <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
+              </div>
             </div>
           </div>
 
-          {/* Hero visual — real listings when available */}
-          <div className="relative">
-            <img
-              src={heroMain}
-              alt=""
-              className="aspect-[4/3] w-full rounded-2xl border border-border object-cover shadow-lg"
-              loading="eager"
-              decoding="async"
-            />
-            <img
-              src={heroAccent}
-              alt=""
-              className="absolute -bottom-6 -start-4 hidden w-2/5 aspect-square rounded-xl border-4 border-background object-cover shadow-card-hover sm:block"
-              loading="lazy"
-              decoding="async"
+          {/* Search bar moved into the hero */}
+          <div className="mt-12 lg:mt-16">
+            <SearchBar
+              onSearch={({ q, category, city }) => {
+                const params = new URLSearchParams();
+                if (q) params.set("q", q);
+                if (category) params.set("category", category);
+                if (city) params.set("city", city);
+                window.location.href = `/explore?${params.toString()}`;
+              }}
             />
           </div>
-        </div>
-      </section>
-
-      {/* Search */}
-      <section className="px-4 pb-16 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <SearchBar onSearch={({ q, category, city }) => {
-            const params = new URLSearchParams();
-            if (q) params.set("q", q);
-            if (category) params.set("category", category);
-            if (city) params.set("city", city);
-            window.location.href = `/explore?${params.toString()}`;
-          }} />
-        </div>
+        </Container>
       </section>
 
       {/* Categories */}
       <section className="py-16 border-y border-border-soft bg-surface-soft">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        <Container>
           <div className="mb-10">
             <h2 className="text-heading-1 font-semibold text-text-primary mb-1">
               {tx("categories.title")}
             </h2>
             <p className="text-text-secondary text-sm">{tx("categories.subtitle")}</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {categories.map((cat) => {
-              const count = listings.filter((l) => l.categoryId === cat.slug).length;
+
+          {/* Merge DB categories with static presentation so we can show
+              6–8 icon tiles even when the catalog is small. Counts are
+              hidden because the demo catalog is small. */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            {displayCategories.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.icon] ?? Tag;
               return (
                 <Link
                   key={cat.slug}
                   href={`/explore?category=${cat.slug}`}
-                  className="group rounded-xl border border-border bg-surface overflow-hidden transition-shadow hover:shadow-card-hover"
+                  className="group flex flex-col items-center gap-3 rounded-xl border border-border bg-surface p-5 text-center transition-all duration-200 hover:border-emerald/50 hover:shadow-card-hover"
                 >
-                  <div className="aspect-[4/3] relative overflow-hidden bg-surface-soft">
-                    <img
-                      src={CATEGORY_IMAGES[cat.slug] ?? CATEGORY_IMAGES.events}
-                      alt=""
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <div className="flex items-center justify-center rounded-full bg-emerald-soft p-3">
+                    <Icon className="h-6 w-6 text-emerald" />
                   </div>
-                  <div className="p-4">
-                    <h3 className="text-heading-3 font-semibold text-text-primary">
-                      {cat.label[locale] ?? cat.name}
-                    </h3>
-                    <p className="text-caption text-text-muted mt-1 tabular-nums">
-                      {count > 0 ? `${count} ${tx("common.items")}` : "—"}
-                    </p>
-                  </div>
+                  <h3 className="text-heading-3 font-semibold text-text-primary leading-tight">
+                    {cat.label[locale]}
+                  </h3>
                 </Link>
               );
             })}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Featured listings */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        <Container>
           <div className="flex items-end justify-between gap-4 mb-10">
             <div>
               <h2 className="text-heading-1 font-semibold text-text-primary mb-1">
@@ -207,16 +351,18 @@ export default function LandingPage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featured.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} />
-            ))}
+            {loading
+              ? [1, 2, 3, 4].map((i) => <ListingSkeleton key={i} />)
+              : featured.map((listing) => (
+                  <ListingCard key={listing.id} listing={listing} />
+                ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* How it works */}
-      <section className="py-16 bg-surface-soft border-y border-border-soft">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <section className="py-16 border-y border-border-soft bg-surface-soft">
+        <Container>
           <div className="mb-12">
             <h2 className="text-heading-1 font-semibold text-text-primary mb-3">
               {tx("howItWorks.title")}
@@ -225,13 +371,20 @@ export default function LandingPage() {
               {tx("howItWorks.subtitle")}
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 relative">
+            {/* Desktop connector line between step cards */}
+            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-border-soft rtl:left-auto rtl:right-1/2" />
             {HOW_IT_WORKS.map((step, i) => (
-              <Card key={step.titleKey} className="p-6">
-                <span className="font-mono text-sm text-text-muted tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-heading-3 font-semibold text-text-primary mt-3 mb-2">
+              <Card key={step.titleKey} className="p-6 relative z-10">
+                <div className="flex items-center gap-3">
+                  <span className="shrink-0 rounded-full bg-orange-soft px-2.5 py-0.5 text-[12px] font-bold tabular-nums text-orange-text">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex items-center justify-center rounded-full bg-emerald-soft p-1.5">
+                    <step.icon className="h-5 w-5 text-emerald" />
+                  </div>
+                </div>
+                <h3 className="text-heading-3 font-semibold text-text-primary mt-4 mb-2">
                   {tx(step.titleKey)}
                 </h3>
                 <p className="text-text-secondary text-sm leading-relaxed">
@@ -240,38 +393,66 @@ export default function LandingPage() {
               </Card>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Owner acquisition */}
-      <section className="py-16 px-4 lg:px-8">
-        <div className="max-w-6xl mx-auto rounded-2xl border border-border bg-[image:var(--krili-grad-surface)] p-8 lg:p-12">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+      {/* Owner acquisition — dark forest CTA band */}
+      <section className="bg-forest-500 text-white py-16 lg:py-24">
+        <Container>
+          <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="text-heading-2 font-semibold text-text-primary mb-3">
+              <h2 className="text-heading-2 font-semibold text-white mb-3 leading-tight">
                 {tx("owner.title")}
               </h2>
-              <p className="text-text-secondary text-body-large mb-6 leading-relaxed">
+              <p className="text-white/70 text-body-large mb-8 leading-relaxed max-w-lg">
                 {tx("owner.subhead")}
               </p>
               <Link href="/create-listing">
-                <Button size="lg">{tx("owner.cta")}</Button>
+                <Button
+                  size="lg"
+                  className="w-full lg:w-auto bg-orange text-text-primary hover:bg-orange hover:opacity-90 shadow-sm"
+                >
+                  {tx("owner.cta")}
+                </Button>
               </Link>
             </div>
-            <img
-              src="/brand/krili-banner.jpg"
-              alt=""
-              className="w-full rounded-xl object-cover border border-border"
-              loading="lazy"
-              decoding="async"
-            />
+
+            {/* Benefit mock-up card — HTML/CSS, no image dependency */}
+            <div className="relative">
+              <div className="relative rounded-2xl border border-white/20 bg-white/10 p-6 shadow-lg backdrop-blur-md">
+                <div className="flex items-center gap-2 mb-3">
+                  <Banknote className="h-5 w-5 text-emerald" />
+                  <span className="font-semibold text-white">
+                    {tx("owner.mockCard.title")}
+                  </span>
+                </div>
+                <div className="mt-4 space-y-1.5 text-xs text-white/60">
+                  {tx("owner.mockCard.subtitle")
+                    .split(" · ")
+                    .map((item, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-1.5"
+                      >
+                        <span className="h-5 w-5 rounded-full bg-emerald/20 flex items-center justify-center text-emerald text-[10px] font-bold">
+                          {i + 1}
+                        </span>
+                        {item}
+                      </div>
+                    ))}
+                </div>
+              </div>
+              {/* Subtle decorative shapes using brand colors */}
+              <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-emerald/20 blur-[60px] pointer-events-none" />
+              <div className="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-orange/20 blur-[60px] pointer-events-none" />
+            </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Trust */}
-      <section className="py-16 bg-surface-soft border-y border-border-soft">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <section className="py-16 border-y border-border-soft bg-surface-soft">
+        <Container>
           <div className="mb-12">
             <h2 className="text-heading-1 font-semibold text-text-primary mb-3">
               {tx("trust.title")}
@@ -282,8 +463,10 @@ export default function LandingPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {TRUST_ITEMS.map((item) => (
-              <div key={item.titleKey} className="flex gap-4">
-                <item.icon className="h-5 w-5 mt-0.5 shrink-0 text-text-muted" />
+              <div key={item.titleKey} className="flex flex-col gap-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-soft shrink-0">
+                  <item.icon className="h-6 w-6 text-emerald" />
+                </div>
                 <div>
                   <h3 className="text-heading-3 font-semibold text-text-primary mb-1">
                     {tx(item.titleKey)}
@@ -295,7 +478,7 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       <Footer />

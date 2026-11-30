@@ -41,6 +41,51 @@ export const CATEGORY_PRESENTATION: CategoryPresentation[] = [
     },
     icon: "calendar",
   },
+  {
+    slug: "camping",
+    label: {
+      en: "Camping & outdoor",
+      fr: "Camping et plein air",
+      ar: "التخييم والهواء الطلق",
+    },
+    icon: "map-pin",
+  },
+  {
+    slug: "sports",
+    label: {
+      en: "Sports & leisure",
+      fr: "Sports et loisirs",
+      ar: "الرياضة والترفيه",
+    },
+    icon: "basketball",
+  },
+  {
+    slug: "electronics",
+    label: {
+      en: "Electronics",
+      fr: "Électronique",
+      ar: "الإلكترونيات",
+    },
+    icon: "smartphone",
+  },
+  {
+    slug: "music",
+    label: {
+      en: "Musical instruments",
+      fr: "Instruments de musique",
+      ar: "الآلات الموسيقية",
+    },
+    icon: "mic",
+  },
+  {
+    slug: "party",
+    label: {
+      en: "Party supplies",
+      fr: "Articles de fête",
+      ar: "لومسات الحفلات",
+    },
+    icon: "party-popper",
+  },
 ];
 
 export function getCategoryPresentation(slug: string): CategoryPresentation | undefined {
