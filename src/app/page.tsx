@@ -129,14 +129,14 @@ function HeroCard({
   const [error, setError] = React.useState(false);
   const showImage = Boolean(image) && !error;
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-surface">
+    <div className="relative w-full h-full overflow-hidden rounded-2xl border border-border bg-surface">
       {showImage ? (
         <Image
           fill
           src={image as string}
           alt={alt}
           className="object-cover"
-          sizes="100vw"
+          sizes="(max-width: 1024px) 100vw, 50vw"
           priority={priority}
           onError={() => setError(true)}
         />
