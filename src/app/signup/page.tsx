@@ -198,7 +198,7 @@ export default function SignupPage() {
             required
             checked={termsAgreed}
             onChange={(e) => setTermsAgreed(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-emerald focus:ring-emerald focus:ring-2 accent-emerald"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded border border-text-secondary bg-surface text-emerald focus:ring-2 focus:ring-emerald focus:border-emerald accent-emerald"
           />
           <label
             htmlFor="terms"

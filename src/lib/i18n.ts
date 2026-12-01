@@ -172,6 +172,9 @@ export type TranslationKey =
   | "auth.passwordHint"
   | "auth.showPassword"
   | "auth.errorEmailExists"
+  | "auth.strength.weak"
+  | "auth.strength.medium"
+  | "auth.strength.strong"
   | "nav.signUp"
   | "category.photography"
   | "category.tools"
@@ -920,10 +923,13 @@ const en: Translations = {
   "auth.benefit2.desc": "No online payment — settle with the owner when you collect the item.",
   "auth.benefit3.title": "Earn from items you don't use",
   "auth.benefit3.desc": "List your rarely used gear and make extra income from neighbors.",
-  "auth.terms.agree": "I agree to the <TermsLink>Terms of service</TermsLink> and <PrivacyLink>Privacy policy</Privacy policy>",
+  "auth.terms.agree": "I agree to the <TermsLink></TermsLink> and <PrivacyLink></PrivacyLink>",
   "auth.passwordHint": "At least 6 characters",
   "auth.showPassword": "Show password",
   "auth.errorEmailExists": "An account with this email already exists. Try signing in instead.",
+  "auth.strength.weak": "Weak",
+  "auth.strength.medium": "Medium",
+  "auth.strength.strong": "Strong",
   "nav.signUp": "Sign up",
   "category.photography": "Photography equipment",
   "category.tools": "Everyday tools & equipment",
@@ -1628,10 +1634,13 @@ const fr: Translations = {
   "auth.benefit2.desc": "Aucun paiement en ligne — réglez avec le propriétaire lors du retrait.",
   "auth.benefit3.title": "Gagnez avec ce que vous n'utilisez pas",
   "auth.benefit3.desc": "Publiez vos objets rarement utilisés et gagnez un revenu supplémentaire.",
-  "auth.terms.agree": "J'accepte les <TermsLink>Conditions d'utilisation</TermsLink> et la <PrivacyLink>Politique de confidentialité</PrivacyLink>",
+  "auth.terms.agree": "J'accepte les <TermsLink></TermsLink> et la <PrivacyLink></PrivacyLink>",
   "auth.passwordHint": "Au moins 6 caractères",
   "auth.showPassword": "Afficher le mot de passe",
   "auth.errorEmailExists": "Un compte avec cet e-mail existe déjà. Essayez de vous connecter.",
+  "auth.strength.weak": "Faible",
+  "auth.strength.medium": "Moyen",
+  "auth.strength.strong": "Fort",
   "nav.signUp": "S'inscrire",
   "category.photography": "Matériel photographique",
   "category.tools": "Outils et équipement quotidiens",
@@ -2336,10 +2345,13 @@ const ar: Translations = {
   "auth.benefit2.desc": "لا دفع عبر الإنترنت — سدد للمالك عند استلام العنصر.",
   "auth.benefit3.title": "اربح من أغراض لا تستخدمها",
   "auth.benefit3.desc": "أدرج أجهزتك نادر الاستخدام واربح دخلاً إضافيًا من الجيران.",
-  "auth.terms.agree": "أوافق على <TermsLink>شروط الخدمة</TermsLink> و <PrivacyLink>سياسة الخصوصية</PrivacyLink>",
+  "auth.terms.agree": "أوافق على <TermsLink></TermsLink> و <PrivacyLink></PrivacyLink>",
   "auth.passwordHint": "6 أحرف على الأقل",
   "auth.showPassword": "إظهار كلمة المرور",
   "auth.errorEmailExists": "هناك حساب مسجل بهذا البريد الإلكتروني بالفعل. حاول تسجيل الدخول بدلاً من ذلك.",
+  "auth.strength.weak": "ضعيف",
+  "auth.strength.medium": "متوسط",
+  "auth.strength.strong": "قوي",
   "nav.signUp": "إنشاء حساب",
   "category.photography": "معدات التصوير",
   "category.tools": "أدوات ومعدات يومية",

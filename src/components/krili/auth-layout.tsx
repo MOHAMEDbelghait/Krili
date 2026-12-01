@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import * as React from "react";
-import { HandCoins, Shield, TrendingUp } from "lucide-react";
+import { Gift, HandCoins, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/lib/hooks/use-language";
 import type { Locale, TranslationKey } from "@/lib/i18n";
 
@@ -73,7 +73,8 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         <div
           className={React.useMemo(
             () =>
-              "flex-1 flex lg:flex-row " + (isRTL ? "rtl:flex-row-reverse" : ""),
+              "flex-1 flex lg:flex-row " +
+              (isRTL ? "rtl:flex-row-reverse" : "flex-row-reverse"),
             [isRTL]
           )}
         >
@@ -97,7 +98,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Minimal footer: copyright, Terms, Privacy only */}
-      <footer className="border-t border-border bg-surface pt-6 pb-10 px-4 sm:px-6 lg:px-8">
+      <footer className="border-t border-border bg-surface pt-6 pb-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center text-xs text-text-muted">
             <span>{tx("footer.rights")}</span>
@@ -130,23 +131,22 @@ function BrandPanel() {
     <div
       className={React.useMemo(
         () =>
-          "hidden lg:flex lg:w-2/5 flex-col justify-between overflow-hidden rounded-none bg-gradient-to-r from-forest-500 via-emerald-500 to-emerald-600 text-white relative p-10 lg:p-16",
+          "hidden lg:flex lg:w-2/5 flex-col justify-center overflow-hidden rounded-none bg-gradient-to-br from-forest-500 via-emerald-500 to-emerald-600 text-white relative p-10 lg:p-16",
         []
       )}
     >
-      {/* Decorative shapes in brand colors */}
+      {/* Decorative shapes in brand colors (only one small low-opacity orange accent) */}
       <div className="absolute -top-16 -right-20 w-64 h-64 rounded-full bg-emerald-500/20 blur-[80px] pointer-events-none" />
-      <div className="absolute -bottom-16 -left-20 w-72 h-72 rounded-full bg-orange-500/20 blur-[80px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-forest-500/30 blur-[60px] pointer-events-none" />
+      <div className="absolute bottom-1/4 left-8 w-32 h-32 rounded-full bg-orange-500/10 blur-[64px] pointer-events-none" />
 
       <div className="z-10 relative max-w-md">
-        <div className="flex items-center gap-2 mb-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            {tx("hero.headline")}
-          </h2>
-          <span className="text-orange">{tx("hero.highlight")}</span>
-        </div>
-        <p className="text-white/80 text-sm leading-relaxed mb-8">
+        {/* Headline — single element, highlight wraps naturally inline */}
+        <h1
+          className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight mb-6 max-w-full"
+        >
+          {tx("hero.headline")} <span className="text-orange">{tx("hero.highlight")}</span>
+        </h1>
+        <p className="text-white/80 text-sm leading-relaxed mb-10">
           {tx("footer.tagline")}
         </p>
 
@@ -155,7 +155,7 @@ function BrandPanel() {
             {
               titleKey: "auth.benefit1.title" as TranslationKey,
               descKey: "auth.benefit1.desc" as TranslationKey,
-              icon: Shield,
+              icon: Gift,
             },
             {
               titleKey: "auth.benefit2.title" as TranslationKey,
@@ -169,14 +169,14 @@ function BrandPanel() {
             },
           ].map((b) => (
             <div key={b.titleKey} className="flex items-start gap-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/20 shrink-0 mt-0.5">
-                <b.icon className="h-4 w-4 text-emerald" />
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/15 shrink-0">
+                <b.icon className="h-6 w-6 text-white" />
               </div>
               <div className="min-w-0">
-                <span className="font-semibold text-white leading-tight">
+                <span className="block font-semibold text-white text-lg leading-tight">
                   {tx(b.titleKey)}
                 </span>
-                <span className="text-white/70 text-sm leading-relaxed mt-0.5">
+                <span className="block text-white/80 text-sm leading-relaxed mt-1">
                   {tx(b.descKey)}
                 </span>
               </div>

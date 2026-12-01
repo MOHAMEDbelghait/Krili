@@ -88,7 +88,7 @@ export function AuthFormField({
           )}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? errorId : undefined}
-          placeholder={toggleable ? undefined : tx(labelKey)}
+          placeholder={tx(labelKey)}
         />
         {toggleable && (
           <button
@@ -119,23 +119,23 @@ export function AuthFormField({
 
 /**
  * Simple password strength indicator: 3 filled segments.
- * Criteria: any char (>0), >= 6 chars (matches backend), >= 9 chars (strong).
- * Filled segments are emerald; unfilled are muted/orange-soft.
+ * Hidden while the field is empty. Criteria: any char (>0), >= 6 chars
+ * (matches backend minimum), >= 9 chars (strong).
+ * Neutral track slate-200; filled orange for weak/medium, emerald for strong.
  */
 export function AuthPasswordStrength({ value }: { value: string }) {
+  const { tx } = useLanguage();
   const len = value.length;
+  if (len === 0) return null;
+
   const criteria = [len > 0, len >= 6, len >= 9];
+  const filledCount = criteria.filter(Boolean).length;
 
   let strength = "weak";
-  if (len >= 9) strength = "strong";
-  else if (len >= 6) strength = "medium";
+  if (filledCount >= 3) strength = "strong";
+  else if (filledCount >= 2) strength = "medium";
 
-  const strengthColor =
-    strength === "strong"
-      ? "text-emerald"
-      : strength === "medium"
-        ? "text-orange"
-        : "text-error";
+  const isStrong = strength === "strong";
 
   return (
     <div className="flex items-center gap-2 mt-1">
@@ -143,19 +143,21 @@ export function AuthPasswordStrength({ value }: { value: string }) {
         <div
           key={i}
           className={cn(
-            "h-1.5 flex-1 rounded-full transition-colors duration-200",
+            "h-1.5 w-1/3 rounded-full transition-colors duration-200",
             criteria[i]
-              ? strengthColor
-              : "bg-orange-soft"
+              ? isStrong
+                ? "bg-emerald"
+                : "bg-orange"
+              : "bg-slate-200"
           )}
         />
       ))}
-      <span className={`ml-1.5 text-xs font-semibold ${strengthColor}`}>
-        {strength === "strong"
-          ? "Strong"
-          : strength === "medium"
-            ? "Medium"
-            : "Weak"}
+      <span className="ml-1.5 text-xs font-semibold">
+        {filledCount >= 3
+          ? tx("auth.strength.strong")
+          : filledCount >= 2
+            ? tx("auth.strength.medium")
+            : tx("auth.strength.weak")}
       </span>
     </div>
   );
