@@ -39,6 +39,18 @@ import type { TranslationKey } from "@/lib/i18n";
 import { CATEGORY_PRESENTATION } from "@/lib/data";
 import { formatPriceFull } from "@/lib/format";
 
+const HERO_IMAGES: {
+  src: string;
+  altKey: TranslationKey;
+  objectPosition: string;
+  priority?: boolean;
+}[] = [
+  { src: "/images/hero/hero-1.svg", altKey: "hero.visualAlt", objectPosition: "center", priority: true },
+  { src: "/images/hero/hero-2.svg", altKey: "hero.visualAlt", objectPosition: "center" },
+  { src: "/images/hero/hero-3.svg", altKey: "hero.visualAlt", objectPosition: "center" },
+  { src: "/images/hero/hero-4.svg", altKey: "hero.visualAlt", objectPosition: "center" },
+];
+
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   camera: Camera,
   wrench: Wrench,
@@ -125,21 +137,23 @@ function HeroCard({
   image,
   alt,
   priority = false,
+  objectPosition = "center",
 }: {
-  image?: string | null;
+  image: string;
   alt: string;
   priority?: boolean;
+  objectPosition?: string;
 }) {
   const [error, setError] = React.useState(false);
-  const showImage = Boolean(image) && !error;
+  const showImage = !error;
   return (
     <div className="relative w-full h-full overflow-hidden rounded-2xl border border-border bg-surface">
       {showImage ? (
         <Image
           fill
-          src={image as string}
+          src={image}
           alt={alt}
-          className="object-cover"
+          className={cn("object-cover", objectPosition && `object-${objectPosition}`)}
           sizes="(max-width: 1024px) 100vw, 50vw"
           priority={priority}
           onError={() => setError(true)}
@@ -203,12 +217,6 @@ export default function LandingPage() {
   }, []);
 
   const featured = listings.slice(0, 4);
-  const heroImages = featured
-    .map((l) => l.imageUrl)
-    .filter((url): url is string => Boolean(url));
-  const heroMain = heroImages[0] ?? null;
-  const heroAccent = heroImages[1] ?? null;
-  const heroAccent2 = heroImages[2] ?? null;
 
   /* Merge DB categories with static presentation so the category grid can
      show 6–8 icon tiles even when the catalog is small. */
@@ -269,12 +277,12 @@ export default function LandingPage() {
             {/* Hero visual: composition of rentable items in overlapping cards */}
             <div className="relative hidden lg:block">
               <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
-                <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
+                <HeroCard image={HERO_IMAGES[0].src} alt={tx("hero.visualAlt")} priority objectPosition={HERO_IMAGES[0].objectPosition} />
                 <div className="absolute -bottom-6 -start-4 z-0 w-[180px] h-[180px] rounded-2xl border-4 border-background shadow-card-hover">
-                  <HeroCard image={heroAccent} alt={tx("hero.visualAlt")} />
+                  <HeroCard image={HERO_IMAGES[1].src} alt={tx("hero.visualAlt")} objectPosition={HERO_IMAGES[1].objectPosition} />
                 </div>
                 <div className="absolute -bottom-4 -end-4 z-0 w-[150px] h-[150px] rounded-2xl border-4 border-background shadow-card-hover">
-                  <HeroCard image={heroAccent2} alt={tx("hero.visualAlt")} />
+                  <HeroCard image={HERO_IMAGES[2].src} alt={tx("hero.visualAlt")} objectPosition={HERO_IMAGES[2].objectPosition} />
                 </div>
               </div>
             </div>
@@ -282,13 +290,11 @@ export default function LandingPage() {
             {/* Mobile hero visual: 2 images stacked */}
             <div className="lg:hidden grid grid-cols-2 gap-3">
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
-                <HeroCard image={heroMain} alt={tx("hero.visualAlt")} priority />
+                <HeroCard image={HERO_IMAGES[0].src} alt={tx("hero.visualAlt")} priority objectPosition={HERO_IMAGES[0].objectPosition} />
               </div>
-              {heroAccent && (
-                <div className="relative aspect-square rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
-                  <HeroCard image={heroAccent} alt={tx("hero.visualAlt")} />
-                </div>
-              )}
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-border shadow-lg bg-surface">
+                <HeroCard image={HERO_IMAGES[1].src} alt={tx("hero.visualAlt")} objectPosition={HERO_IMAGES[1].objectPosition} />
+              </div>
             </div>
           </div>
 
