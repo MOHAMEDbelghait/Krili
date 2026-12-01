@@ -45,9 +45,9 @@ const HERO_IMAGES: {
   objectPosition: string;
   priority?: boolean;
 }[] = [
-  { src: "/images/hero/hero-1.svg", altKey: "hero.visualAlt", objectPosition: "center", priority: true },
-  { src: "/images/hero/hero-2.svg", altKey: "hero.visualAlt", objectPosition: "center" },
-  { src: "/images/hero/hero-3.svg", altKey: "hero.visualAlt", objectPosition: "center" },
+  { src: "/images/drone.png", altKey: "hero.visualAlt", objectPosition: "center", priority: true },
+  { src: "/images/camera.png", altKey: "hero.visualAlt", objectPosition: "center" },
+  { src: "/images/ladder.png", altKey: "hero.visualAlt", objectPosition: "center" },
   { src: "/images/hero/hero-4.svg", altKey: "hero.visualAlt", objectPosition: "center" },
 ];
 
