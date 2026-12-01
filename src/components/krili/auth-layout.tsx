@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/hooks/use-language";
+import { CATEGORY_IMAGES } from "@/lib/data";
 import { formatPriceFull } from "@/lib/format";
 import type { Locale, TranslationKey } from "@/lib/i18n";
 
@@ -53,19 +54,20 @@ function LanguageSwitcher() {
   );
 }
 
-/** Demo images used in the brand panel decorative card cluster. */
+/** Decorative demo card cluster (hidden below xl). */
 const DEMO_IMAGES = [
-  { price: 6000, src: "https://images.unsplash.com/photo-1516035069371-29a1b2440332?w=400&q=80" },
-  { price: 4000, src: "https://images.unsplash.com/photo-1585028036833-23b3977127bf?w=400&q=80" },
-  { price: 2500, src: "https://images.unsplash.com/photo-1545140185-a42e606f3e6f?w=400&q=80" },
+  { price: 6000, src: CATEGORY_IMAGES.photography },
+  { price: 4000, src: CATEGORY_IMAGES.tools },
+  { price: 2500, src: CATEGORY_IMAGES.events },
 ] as const;
 
 /**
  * Shared two-column shell for authentication pages.
  *
- * Desktop (lg+): 50/50 grid — brand panel + form panel, both vertically
- * centered with identical vertical padding so their top/bottom edges align.
- * Mobile (<lg): brand panel hidden; the form is the first thing the user sees.
+ * Desktop (lg+): 50/50 grid — brand panel + form panel, same height,
+ * vertically aligned top/bottom edges, both using the same max-width
+ * container as the header and footer.
+ * Mobile (<lg): brand panel hidden; form is the first thing the user sees.
  * RTL: brand panel switches to the right side via logical properties.
  *
  * Only the form content differs between pages — passed in as `children`.
@@ -76,11 +78,11 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
   const { tx, isRTL } = useLanguage();
 
   return (
-    <div className="min-h-[calc(100vh-110px)] flex flex-col bg-background">
+    <div className="min-h-dvh flex flex-col bg-background">
       {/* Minimal header: same height as the main navbar, logo + language switcher only */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="max-w-7xl mx-auto px-4 py-3 lg:px-8 lg:py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-12">
             <Link href="/" className="flex items-center">
               <img src="/brand/krili-logo.jpg" alt="Krili" className="h-9 w-auto" />
             </Link>
@@ -95,7 +97,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         <div
           className={React.useMemo(
             () =>
-              "grid w-full grid-cols-1 lg:grid-cols-2 items-center py-12 lg:py-16 h-full " +
+              "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 grid w-full grid-cols-1 lg:grid-cols-2 items-stretch h-full " +
               (isRTL ? "rtl:" : ""),
             [isRTL]
           )}
@@ -150,7 +152,7 @@ function BrandPanel() {
     <div
       className={React.useMemo(
         () =>
-          "hidden lg:flex flex-col justify-between overflow-hidden rounded-none bg-gradient-to-br from-forest-500 via-emerald-500 to-emerald-600 text-white relative p-10 lg:px-14 h-full",
+          "hidden lg:flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-forest-500 via-emerald-500 to-emerald-600 text-white relative p-10 lg:px-14 h-full",
         []
       )}
     >
@@ -202,7 +204,7 @@ function BrandPanel() {
       </div>
 
       {/* Card cluster at the bottom — hidden below xl, mirrored in RTL */}
-      <div className="relative h-44 w-full mt-8 rtl:-scale-x-100">
+      <div className="hidden xl:flex relative h-40 w-full mt-8 rtl:-scale-x-100">
         {DEMO_IMAGES.map((img, i) => {
           const rotations = ["-3deg", "2deg", "-2deg"];
           const positions = ["left-0 bottom-0", "right-0 bottom-2", "left-10 bottom-6"] as const;
@@ -211,27 +213,27 @@ function BrandPanel() {
             <div
               key={img.price}
               className={cn(
-                "absolute rounded-2xl shadow-xl border-4 border-white/90",
+                "absolute rounded-2xl overflow-hidden bg-white/10 shadow-xl border-4 border-white/90",
                 positions[i],
                 sizes[i],
                 `rotate-[${rotations[i]}]`
               )}
               style={{ zIndex: 3 - i }}
+              aria-hidden="true"
             >
               <Image
                 fill
                 src={img.src}
-                alt={tx("hero.visualAlt")}
-                className="rounded-2xl object-cover"
+                alt=""
+                className="object-cover"
                 sizes="(max-width: 1024px) 200px, 150px"
                 priority={i === 0}
-                onError={() => {}}
               />
-              {/* Orange price chip */}
+              {/* Orange price chip — bottom start corner, text never clipped */}
               <div
                 className={cn(
-                  "absolute bottom-2 end-2 rtl:start-2 rtl:end-auto z-10",
-                  "bg-orange text-orange-text text-[10px] font-semibold px-2 py-0.5 rounded"
+                  "absolute bottom-2.5 start-2.5 rtl:end-2.5 rtl:start-auto z-10",
+                  "bg-orange text-orange-text text-[10px] font-semibold px-2 py-0.5 rounded whitespace-nowrap"
                 )}
               >
                 <span className="rtl:scale-x-[-1]">
