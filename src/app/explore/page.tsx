@@ -36,6 +36,8 @@ export default function ExplorePage() {
   const [listings, setListings] = React.useState<Listing[] | null>(null);
   const [loadError, setLoadError] = React.useState(false);
 
+  const [isPending, startTransition] = React.useTransition();
+
   React.useEffect(() => {
     let cancelled = false;
     fetchPublishedListings()
@@ -64,6 +66,19 @@ export default function ExplorePage() {
   );
   const [sort, setSort] = useState(searchParams.get("sort") ?? "featured");
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Scroll the selected category chip into view on mobile after a category
+  // change (client-side navigation keeps the scroll position, so we
+  // explicitly bring the chosen chip into view).
+  React.useEffect(() => {
+    if (!category) return;
+    const el = document.getElementById(`category-chip-${category}`);
+    el?.scrollIntoView({
+      inline: "center",
+      block: "nearest",
+      behavior: "smooth",
+    });
+  }, [category, isRTL]);
 
   // URL is the source of truth for shareable/refreshable state — keep the
   // local states in sync when it changes (back/forward, pasted links).
@@ -150,19 +165,25 @@ export default function ExplorePage() {
       if (search.city !== undefined) overrides.city = search.city;
       if (search.category !== undefined) overrides.category = search.category;
     }
-    router.push(`/explore?${buildParams(overrides)}`);
+    startTransition(() => {
+      router.replace(`/explore?${buildParams(overrides)}`, { scroll: false });
+    });
   };
 
   // Category and sort update the URL immediately (replace, not push) so the
   // address bar always reflects the visible results without spamming history.
   const selectCategory = (slug: string) => {
     setCategory(slug);
-    router.replace(`/explore?${buildParams({ category: slug })}`);
+    router.replace(`/explore?${buildParams({ category: slug })}`, {
+      scroll: false,
+    });
   };
 
   const selectSort = (value: string) => {
     setSort(value);
-    router.replace(`/explore?${buildParams({ sort: value })}`);
+    router.replace(`/explore?${buildParams({ sort: value })}`, {
+      scroll: false,
+    });
   };
 
   const clearAllFilters = () => {
@@ -172,7 +193,7 @@ export default function ExplorePage() {
     setMinPrice("");
     setMaxPrice("");
     setSort("featured");
-    router.push("/explore");
+    router.replace("/explore", { scroll: false });
   };
 
   const activeFilterCount =
@@ -309,7 +330,12 @@ export default function ExplorePage() {
       </section>
 
       {/* Results grid */}
-      <section className="px-4 py-10 lg:px-8">
+      <section
+        className={cn(
+          "px-4 py-10 lg:px-8",
+          isPending ? "opacity-50 transition-opacity duration-200" : ""
+        )}
+      >
         <div className="max-w-7xl mx-auto">
           {listings === null ? (
             <Card className="p-12 text-center">

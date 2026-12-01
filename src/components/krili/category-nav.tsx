@@ -48,6 +48,7 @@ export function CategoryNav({
         )}
       >
         <button
+          id="category-chip-"
           type="button"
           onClick={() => onSelect?.("")}
           aria-pressed={!selected}
@@ -61,6 +62,7 @@ export function CategoryNav({
           return (
             <button
               key={cat.slug}
+              id={`category-chip-${cat.slug}`}
               type="button"
               onClick={() => onSelect?.(cat.slug)}
               aria-pressed={isSelected}
