@@ -75,7 +75,7 @@ export function Footer() {
                      for dark backgrounds. When the SVG lands, swap the img src and
                      remove this CSS-only fallback. */}
                 <img
-                  src="/brand/krili-logo.jpg"
+                  src="/brand/krili_logowhite.svg"
                   alt="Krili"
                   className="h-8 w-auto drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
                 />

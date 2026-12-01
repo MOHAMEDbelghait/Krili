@@ -38,7 +38,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 lg:gap-4">
           <Link href="/" className="flex items-center">
             <img
-              src="/brand/krili-logo.jpg"
+              src="/brand/krili_logo.svg"
               alt="Krili"
               className="h-9 w-auto"
             />
