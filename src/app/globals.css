@@ -17,6 +17,7 @@
   --krili-forest-500: #14452F;
   --krili-forest-600: #0F3726;
   --krili-forest-700: #0B291C;
+  --krili-forest-800: #0A2418;
   --krili-forest-900: #071A12;
 
   /* Emerald scale. */
@@ -24,6 +25,7 @@
   --krili-emerald-100: #DCEFE0;
   --krili-emerald-500: #1FA44B;
   --krili-emerald-600: #158A3A;
+  --krili-emerald-700: #047857;
 
   /* Orange (attention, used sparingly). Darker shade used for text on white. */
   --krili-orange-50: #FDFAF0;
@@ -69,9 +71,11 @@
   --color-primary-text: #FFFFFF;
 
   /* Forest shades (Tailwind: forest-500, forest-600, etc.) */
+  --color-forest: var(--krili-forest-500);
   --color-forest-500: var(--krili-forest-500);
   --color-forest-600: var(--krili-forest-600);
   --color-forest-700: var(--krili-forest-700);
+  --color-forest-800: var(--krili-forest-800);
 
   /* --- Backgrounds & surfaces --- */
   --color-background: var(--krili-offwhite);
@@ -93,6 +97,7 @@
 
   /* --- Accent colors --- */
   --color-emerald: var(--krili-emerald-500);
+  --color-emerald-700: var(--krili-emerald-700);
   --color-emerald-soft: #E2F4E9;
   --color-orange: var(--krili-orange-500);
   --color-orange-text: var(--krili-orange-700);

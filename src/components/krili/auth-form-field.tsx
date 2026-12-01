@@ -55,7 +55,7 @@ export function AuthFormField({
     <div className="space-y-2">
       <label
         htmlFor={inputId}
-        className="text-label font-semibold text-text-primary block"
+        className="mb-1.5 block text-sm font-medium text-forest"
       >
         {tx(labelKey)}
       </label>
@@ -63,8 +63,8 @@ export function AuthFormField({
         {Icon && (
           <Icon
             className={cn(
-              "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 shrink-0",
-              dir === "rtl" ? "rtl:left-auto rtl:right-3" : ""
+              "absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 shrink-0 text-slate-400",
+              dir === "rtl" ? "rtl:end-3 rtl:start-auto" : ""
             )}
             aria-hidden="true"
           />
@@ -81,14 +81,16 @@ export function AuthFormField({
           required={required}
           dir={dir}
           className={cn(
-            "flex h-12 w-full rounded-xl border bg-surface px-4 py-2 pl-10 pr-3 text-text-primary shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald focus:border-emerald disabled:cursor-not-allowed disabled:opacity-50",
-            error ? "border-error focus:ring-error focus:border-error" : "border-border",
+            "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base shadow-none ps-11 pr-3 transition-colors focus:outline-none",
+            error
+              ? "border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/15"
+              : "focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15",
             toggleable ? "pr-10" : "",
-            dir === "rtl" ? "rtl:pl-3 rtl:pr-10 rtl:text-right" : ""
+            dir === "rtl" ? "rtl:ps-0 rtl:pe-11 rtl:text-right" : ""
           )}
+          placeholder={tx(labelKey)}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? errorId : undefined}
-          placeholder={tx(labelKey)}
         />
         {toggleable && (
           <button
@@ -96,20 +98,20 @@ export function AuthFormField({
             onClick={onToggleShown}
             aria-label={tx("auth.showPassword")}
             className={cn(
-              "absolute inset-y-0 right-0 pr-3 shrink-0",
-              dir === "rtl" ? "rtl:right-auto rtl:left-0" : ""
+              "absolute inset-y-0 end-3 pr-2 shrink-0",
+              dir === "rtl" ? "rtl:end-auto rtl:start-3" : ""
             )}
           >
             {shown ? (
-              <EyeOff className="h-4 w-4 text-text-muted" />
+              <EyeOff className="h-4 w-4 text-slate-400" />
             ) : (
-              <Eye className="h-4 w-4 text-text-muted" />
+              <Eye className="h-4 w-4 text-slate-400" />
             )}
           </button>
         )}
       </div>
       {error && (
-        <p id={errorId} className="text-sm text-error" role="alert">
+        <p id={errorId} className="text-sm text-red-600" role="alert">
           {error}
         </p>
       )}
@@ -131,11 +133,7 @@ export function AuthPasswordStrength({ value }: { value: string }) {
   const criteria = [len > 0, len >= 6, len >= 9];
   const filledCount = criteria.filter(Boolean).length;
 
-  let strength = "weak";
-  if (filledCount >= 3) strength = "strong";
-  else if (filledCount >= 2) strength = "medium";
-
-  const isStrong = strength === "strong";
+  const isStrong = filledCount >= 3;
 
   return (
     <div className="flex items-center gap-2 mt-1">
@@ -146,13 +144,13 @@ export function AuthPasswordStrength({ value }: { value: string }) {
             "h-1.5 w-1/3 rounded-full transition-colors duration-200",
             criteria[i]
               ? isStrong
-                ? "bg-emerald"
-                : "bg-orange"
+                ? "bg-emerald-500"
+                : "bg-orange-500"
               : "bg-slate-200"
           )}
         />
       ))}
-      <span className="ml-1.5 text-xs font-semibold">
+      <span className="ml-1.5 text-xs font-semibold text-slate-600">
         {filledCount >= 3
           ? tx("auth.strength.strong")
           : filledCount >= 2
@@ -175,14 +173,14 @@ export function TermsAgreement() {
   );
 
   return (
-    <span className="text-sm text-text-secondary leading-relaxed">
+    <span className="text-sm text-slate-600 leading-relaxed">
       {parts.map((part, i) => {
         if (part === "<TermsLink>") {
           return (
             <Link
               key={i}
               href="/terms"
-              className="text-emerald font-medium hover:underline"
+              className="text-emerald-700 font-medium hover:underline"
             >
               {tx("footer.links.terms")}
             </Link>
@@ -194,7 +192,7 @@ export function TermsAgreement() {
             <Link
               key={i}
               href="/privacy"
-              className="text-emerald font-medium hover:underline"
+              className="text-emerald-700 font-medium hover:underline"
             >
               {tx("footer.links.privacy")}
             </Link>

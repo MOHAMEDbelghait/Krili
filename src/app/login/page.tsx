@@ -69,10 +69,10 @@ function LoginForm() {
     <AuthLayout>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-text-primary mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-forest mb-2">
             {tx("auth.signInTitle")}
           </h1>
-          <p className="text-text-secondary text-sm">
+          <p className="mt-2 text-base text-slate-600">
             {tx("auth.signInSubhead")}
           </p>
         </div>
@@ -80,15 +80,15 @@ function LoginForm() {
         {serverError && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-xl border border-error/30 bg-error-soft p-4"
+            className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
           >
-            <AlertCircle className="h-5 w-5 shrink-0 text-error mt-0.5" />
-            <span className="text-sm text-error">{serverError}</span>
+            <AlertCircle className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
+            <span className="text-sm text-red-600">{serverError}</span>
           </div>
         )}
 
         {error && !serverError && (
-          <p className="text-sm text-error" role="alert">
+          <p className="text-sm text-red-600" role="alert">
             {error}
           </p>
         )}
@@ -120,17 +120,17 @@ function LoginForm() {
 
         <Button
           type="submit"
-          className="w-full h-12 bg-forest-500 text-white hover:bg-emerald-600 shadow-sm"
+          className="mt-2 w-full h-12 rounded-xl bg-forest text-white font-semibold hover:bg-forest-800 focus-visible:ring-4 focus-visible:ring-emerald-500/30 transition-colors"
           disabled={submitting}
         >
           {submitting ? tx("loading") : tx("nav.signIn")}
         </Button>
 
-        <p className="text-caption text-text-muted text-center mt-6">
+        <p className="mt-6 text-center text-sm text-slate-600">
           {tx("common.dontHaveAccount")}{" "}
           <Link
             href="/signup"
-            className="text-emerald font-medium hover:underline"
+            className="text-emerald-700 font-medium hover:underline"
           >
             {tx("common.createAccount")}
           </Link>

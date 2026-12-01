@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight } from "lucide-react";
+import { AlertCircle, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/hooks/use-language";
 import { createClient } from "@/lib/supabase/client";
@@ -13,6 +13,7 @@ import {
   AuthPasswordStrength,
   TermsAgreement,
 } from "@/components/krili/auth-form-field";
+import { cn } from "@/lib/utils";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -99,10 +100,10 @@ export default function SignupPage() {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-soft mb-4">
             <AlertCircle className="h-6 w-6 text-emerald" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-text-primary mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-forest mb-2">
             {tx("auth.signUpTitle")}
           </h1>
-          <p className="text-text-secondary text-sm mb-6 max-w-md mx-auto">
+          <p className="text-base text-slate-600 mb-6 max-w-md mx-auto">
             {tx("auth.checkEmail")}
           </p>
           <Button asChild className="w-full" onClick={() => setCheckEmail(false)}>
@@ -117,10 +118,10 @@ export default function SignupPage() {
     <AuthLayout>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-text-primary mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-forest mb-2">
             {tx("auth.signUpTitle")}
           </h1>
-          <p className="text-text-secondary text-sm">
+          <p className="mt-2 text-base text-slate-600">
             {tx("auth.signUpSubhead")}
           </p>
         </div>
@@ -128,15 +129,15 @@ export default function SignupPage() {
         {serverError && (
           <div
             role="alert"
-            className="flex items-start gap-3 rounded-xl border border-error/30 bg-error-soft p-4"
+            className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
           >
-            <AlertCircle className="h-5 w-5 shrink-0 text-error mt-0.5" />
-            <span className="text-sm text-error">{serverError}</span>
+            <AlertCircle className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
+            <span className="text-sm text-red-600">{serverError}</span>
           </div>
         )}
 
         {error && !serverError && (
-          <p className="text-sm text-error" role="alert">
+          <p className="text-sm text-red-600" role="alert">
             {error}
           </p>
         )}
@@ -191,18 +192,28 @@ export default function SignupPage() {
           dir="ltr"
         />
 
-        <div className="flex items-start gap-2">
+        <div className="mt-1 flex items-start gap-2">
           <input
             id="terms"
             type="checkbox"
             required
             checked={termsAgreed}
             onChange={(e) => setTermsAgreed(e.target.checked)}
-            className="mt-0.5 h-5 w-5 shrink-0 rounded border border-text-secondary bg-surface text-emerald focus:ring-2 focus:ring-emerald focus:border-emerald accent-emerald"
+            className="peer sr-only"
           />
+          <span
+            className={cn(
+              "inline-block size-5 shrink-0 rounded-md border border-slate-300 transition-colors focus-within:ring-4 focus-within:ring-emerald-500/30",
+              termsAgreed
+                ? "bg-emerald-600 border-emerald-600"
+                : "bg-white"
+            )}
+          >
+            {termsAgreed && <Check className="size-3.5 text-white" />}
+          </span>
           <label
             htmlFor="terms"
-            className="text-sm text-text-secondary leading-relaxed cursor-pointer select-none"
+            className="text-sm text-slate-600 leading-relaxed cursor-pointer select-none"
           >
             <TermsAgreement />
           </label>
@@ -210,23 +221,17 @@ export default function SignupPage() {
 
         <Button
           type="submit"
-          className="w-full h-12 bg-forest-500 text-white hover:bg-emerald-600 shadow-sm"
+          className="mt-2 w-full h-12 rounded-xl bg-forest text-white font-semibold hover:bg-forest-800 focus-visible:ring-4 focus-visible:ring-emerald-500/30 transition-colors"
           disabled={submitting}
         >
-          {submitting ? (
-            <>
-              <ArrowRight className="h-4 w-4 animate-spin" /> {tx("loading")}
-            </>
-          ) : (
-            tx("common.createAccount")
-          )}
+          {submitting ? tx("loading") : tx("common.createAccount")}
         </Button>
 
-        <p className="text-caption text-text-muted text-center mt-6">
+        <p className="mt-6 text-center text-sm text-slate-600">
           {tx("common.alreadyHaveAccount")}{" "}
           <Link
             href="/login"
-            className="text-emerald font-medium hover:underline"
+            className="text-emerald-700 font-medium hover:underline"
           >
             {tx("nav.signIn")}
           </Link>
