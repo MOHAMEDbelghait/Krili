@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import * as React from "react";
 import { ChevronDown, Gift, Globe, HandCoins, TrendingUp } from "lucide-react";
-import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,8 +12,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/hooks/use-language";
-import { CATEGORY_IMAGES } from "@/lib/data";
-import { formatPriceFull } from "@/lib/format";
 import type { Locale, TranslationKey } from "@/lib/i18n";
 
 const LANGUAGES: { code: Locale; native: string }[] = [
@@ -53,13 +49,6 @@ function LanguageSwitcher() {
     </DropdownMenu>
   );
 }
-
-/** Decorative demo card cluster (hidden below xl). */
-const DEMO_IMAGES = [
-  { price: 6000, src: CATEGORY_IMAGES.photography },
-  { price: 4000, src: CATEGORY_IMAGES.tools },
-  { price: 2500, src: CATEGORY_IMAGES.events },
-] as const;
 
 /**
  * Shared two-column shell for authentication pages.
@@ -201,49 +190,6 @@ function BrandPanel() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Card cluster at the bottom — hidden below xl, mirrored in RTL */}
-      <div className="hidden xl:flex relative h-40 w-full mt-8 rtl:-scale-x-100">
-        {DEMO_IMAGES.map((img, i) => {
-          const rotations = ["-3deg", "2deg", "-2deg"];
-          const positions = ["left-0 bottom-0", "right-0 bottom-2", "left-10 bottom-6"] as const;
-          const sizes = ["w-44 h-44", "w-40 h-40", "w-42 h-42"] as const;
-          return (
-            <div
-              key={img.price}
-              className={cn(
-                "absolute rounded-2xl overflow-hidden bg-white/10 shadow-xl border-4 border-white/90",
-                positions[i],
-                sizes[i],
-                `rotate-[${rotations[i]}]`
-              )}
-              style={{ zIndex: 3 - i }}
-              aria-hidden="true"
-            >
-              <Image
-                fill
-                src={img.src}
-                alt=""
-                className="object-cover"
-                sizes="(max-width: 1024px) 200px, 150px"
-                priority={i === 0}
-              />
-              {/* Orange price chip — bottom start corner, text never clipped */}
-              <div
-                className={cn(
-                  "absolute bottom-2.5 start-2.5 rtl:end-2.5 rtl:start-auto z-10",
-                  "bg-orange text-orange-text text-[10px] font-semibold px-2 py-0.5 rounded whitespace-nowrap"
-                )}
-              >
-                <span className="rtl:scale-x-[-1]">
-                  {formatPriceFull(img.price, "en")}{" "}
-                  {tx("perDay")}
-                </span>
-              </div>
-            </div>
-          );
-        })}
       </div>
     </div>
   );
