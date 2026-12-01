@@ -179,6 +179,13 @@ export type TranslationKey =
   | "category.photography"
   | "category.tools"
   | "category.events"
+  | "category.camping"
+  | "category.sports"
+  | "category.electronics"
+  | "category.music"
+  | "category.party"
+  | "category.empty.title"
+  | "category.empty.desc"
   | "status.active"
   | "status.draft"
   | "status.sold"
@@ -934,6 +941,13 @@ const en: Translations = {
   "category.photography": "Photography equipment",
   "category.tools": "Everyday tools & equipment",
   "category.events": "Event equipment",
+  "category.camping": "Camping & outdoor",
+  "category.sports": "Sports & leisure",
+  "category.electronics": "Electronics",
+  "category.music": "Musical instruments",
+  "category.party": "Party supplies",
+  "category.empty.title": "No items in this category",
+  "category.empty.desc": "Check back later — new items are added regularly.",
   "status.active": "Active",
   "status.draft": "Draft",
   "status.sold": "Sold",
@@ -1645,6 +1659,13 @@ const fr: Translations = {
   "category.photography": "Matériel photographique",
   "category.tools": "Outils et équipement quotidiens",
   "category.events": "Matériel événementiel",
+  "category.camping": "Camping et plein air",
+  "category.sports": "Sports et loisirs",
+  "category.electronics": "Électronique",
+  "category.music": "Instruments de musique",
+  "category.party": "Articles de fête",
+  "category.empty.title": "Aucun objet dans cette catégorie",
+  "category.empty.desc": "Revenez plus tard — de nouveaux objets sont ajoutés régulièrement.",
   "status.active": "Actif",
   "status.draft": "Brouillon",
   "status.sold": "Vendu",
@@ -2356,6 +2377,13 @@ const ar: Translations = {
   "category.photography": "معدات التصوير",
   "category.tools": "أدوات ومعدات يومية",
   "category.events": "معدات الفعاليات",
+  "category.camping": "التخييم والهواء الطلق",
+  "category.sports": "الرياضة والترفيه",
+  "category.electronics": "الإلكترونيات",
+  "category.music": "الآلات الموسيقية",
+  "category.party": "لومسات الحفلات",
+  "category.empty.title": "لا توجد عناصر في هذه الفئة",
+  "category.empty.desc": "عد لاحقًا — تتم إضافة عناصر جديدة بشكل منتظم.",
   "status.active": "نشط",
   "status.draft": "مسودة",
   "status.sold": "مباع",

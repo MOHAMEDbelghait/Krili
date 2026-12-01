@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { MapPin, Search, Filter, X } from "lucide-react";
+import { MapPin, Search, Filter, X, Package } from "lucide-react";
 import { Navbar } from "@/components/krili/navbar";
 import { Footer } from "@/components/krili/footer";
 import { SearchBar } from "@/components/krili/search-bar";
@@ -320,21 +320,39 @@ export default function ExplorePage() {
               <p className="text-text-secondary text-sm">{tx("error")}</p>
             </Card>
           ) : filteredListings.length === 0 ? (
-            <Card className="p-12 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-muted text-text-muted mx-auto mb-4">
-                <Search className="h-6 w-6" />
-              </div>
-              <h3 className="text-heading-3 font-semibold text-text-primary mb-2">
-                {tx("noResults")}
-              </h3>
-              <p className="text-text-secondary text-sm max-w-xs mx-auto mb-6">
-                {tx("noResultsDescription")}
-              </p>
-              <Button onClick={clearAllFilters}>
-                {tx("clearFilters")}
-              </Button>
-            </Card>
-          ) : (
+            category ? (
+              <Card className="p-12 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-muted text-text-muted mx-auto mb-4">
+                  <Package className="h-6 w-6" />
+                </div>
+                <h3 className="text-heading-3 font-semibold text-text-primary mb-2">
+                  {tx("category.empty.title")}
+                </h3>
+                <p className="text-text-secondary text-sm max-w-xs mx-auto mb-6">
+                  {tx("category.empty.desc")}
+                </p>
+                <Button onClick={() => selectCategory("")}>
+                  {tx("clearFilters")}
+                </Button>
+              </Card>
+            ) : (
+              <Card className="p-12 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-muted text-text-muted mx-auto mb-4">
+                  <Search className="h-6 w-6" />
+                </div>
+                <h3 className="text-heading-3 font-semibold text-text-primary mb-2">
+                  {tx("noResults")}
+                </h3>
+                <p className="text-text-secondary text-sm max-w-xs mx-auto mb-6">
+                  {tx("noResultsDescription")}
+                </p>
+                <Button onClick={clearAllFilters}>
+                  {tx("clearFilters")}
+                </Button>
+              </Card>
+            )
+          )
+          : (
             <div
               className={cn(
                 "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5",

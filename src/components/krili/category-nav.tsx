@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Camera, PartyPopper, Wrench } from "lucide-react";
+import { Camera, PartyPopper, Wrench, MapPin, Award, Smartphone, Mic } from "lucide-react";
 import { useLanguage } from "@/lib/hooks/use-language";
 import { useCategories } from "@/lib/hooks/use-categories";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,11 @@ const ICONS: Record<string, React.ElementType> = {
   photography: Camera,
   tools: Wrench,
   events: PartyPopper,
+  camping: MapPin,
+  sports: Award,
+  electronics: Smartphone,
+  music: Mic,
+  party: PartyPopper,
 };
 
 interface CategoryNavProps {
@@ -23,7 +28,7 @@ export function CategoryNav({
   onSelect,
   selected,
 }: CategoryNavProps) {
-  const { tx, locale } = useLanguage();
+  const { tx, locale, isRTL } = useLanguage();
   const { categories } = useCategories();
 
   const chipClass = (active: boolean) =>
@@ -35,8 +40,13 @@ export function CategoryNav({
     );
 
   return (
-    <div className={cn("w-full overflow-x-auto pb-1 scrollbar-hide", className)}>
-      <div className="flex items-center gap-2">
+    <div className={cn("w-full", className)}>
+      <div
+        className={cn(
+          "flex items-center gap-2 overflow-x-auto snap-x scrollbar-hide pb-1 lg:flex-wrap",
+          isRTL ? "rtl:" : ""
+        )}
+      >
         <button
           type="button"
           onClick={() => onSelect?.("")}
@@ -55,6 +65,7 @@ export function CategoryNav({
               onClick={() => onSelect?.(cat.slug)}
               aria-pressed={isSelected}
               className={chipClass(isSelected)}
+              snap-start
             >
               <Icon className="h-4 w-4 shrink-0" />
               <span>{cat.label[locale] ?? cat.name}</span>
