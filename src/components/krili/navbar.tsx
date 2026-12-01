@@ -51,8 +51,8 @@ export function Navbar() {
               key={item.key}
               href={item.href}
               className={cn(
-                "text-sm font-medium text-text-secondary transition-colors hover:text-text-primary",
-                pathname === item.href ? "text-text-primary" : ""
+                "text-sm font-medium text-primary transition-colors hover:text-emerald",
+                pathname === item.href ? "text-emerald" : ""
               )}
             >
               {tx(item.key)}

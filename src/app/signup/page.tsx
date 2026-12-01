@@ -1,14 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AuthLayout } from "@/components/krili/auth-layout";
+import { AlertCircle, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/lib/hooks/use-language";
 import { createClient } from "@/lib/supabase/client";
+import { AuthLayout } from "@/components/krili/auth-layout";
+import {
+  AuthFormField,
+  AuthPasswordStrength,
+  TermsAgreement,
+} from "@/components/krili/auth-form-field";
+import { cn } from "@/lib/utils";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,17 +21,22 @@ export default function SignupPage() {
   const { tx } = useLanguage();
   const router = useRouter();
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [checkEmail, setCheckEmail] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [fullName, setFullName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [confirmPassword, setConfirmPassword] = React.useState("");
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [serverError, setServerError] = React.useState<string | null>(null);
+  const [checkEmail, setCheckEmail] = React.useState(false);
+  const [submitting, setSubmitting] = React.useState(false);
+  const [termsAgreed, setTermsAgreed] = React.useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setServerError(null);
 
     if (!fullName.trim() || !email || !password) {
       setError(tx("common.required"));
@@ -44,6 +54,10 @@ export default function SignupPage() {
       setError(tx("auth.passwordMismatch"));
       return;
     }
+    if (!termsAgreed) {
+      setError(tx("common.required"));
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -52,23 +66,26 @@ export default function SignupPage() {
         email,
         password,
         options: {
-          // Read by the handle_new_user trigger to create the profile row.
           data: { full_name: fullName.trim() },
           emailRedirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
       if (authError) {
-        setError(tx("auth.genericError"));
+        const message =
+          authError.message.toLowerCase().includes("already exists") ||
+          authError.message.toLowerCase().includes("already registered")
+            ? tx("auth.errorEmailExists")
+            : tx("auth.genericError");
+        setServerError(message);
+        setError(message);
         return;
       }
 
       if (data.session) {
-        // Email confirmation disabled — signed in immediately.
         router.push("/explore");
         router.refresh();
       } else {
-        // Email confirmation enabled — no session until the user confirms.
         setCheckEmail(true);
       }
     } finally {
@@ -76,100 +93,150 @@ export default function SignupPage() {
     }
   };
 
-  return (
-    <AuthLayout>
-      <h1 className="text-heading-1 font-semibold text-text-primary mb-1">
-        {tx("auth.signUpTitle")}
-      </h1>
-      <p className="text-text-secondary text-sm mb-6">
-        {tx("auth.signUpSubhead")}
-      </p>
-
-      {checkEmail ? (
-        <div className="space-y-4">
-          <p className="text-sm text-text-secondary">{tx("auth.checkEmail")}</p>
-          <Button asChild className="w-full">
+  if (checkEmail) {
+    return (
+      <AuthLayout>
+        <div className="text-center">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-soft mb-4">
+            <AlertCircle className="h-6 w-6 text-emerald" />
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-forest mb-2">
+            {tx("auth.signUpTitle")}
+          </h1>
+          <p className="text-base text-slate-600 mb-6 max-w-md mx-auto">
+            {tx("auth.checkEmail")}
+          </p>
+          <Button asChild className="w-full" onClick={() => setCheckEmail(false)}>
             <Link href="/login">{tx("nav.signIn")}</Link>
           </Button>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="full-name" className="text-label font-semibold text-text-primary block">
-              {tx("common.name")}
-            </label>
-            <Input
-              id="full-name"
-              type="text"
-              autoComplete="name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              required
-            />
+      </AuthLayout>
+    );
+  }
+
+  return (
+    <AuthLayout>
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-forest mb-2">
+            {tx("auth.signUpTitle")}
+          </h1>
+          <p className="mt-2 text-base text-slate-600">
+            {tx("auth.signUpSubhead")}
+          </p>
+        </div>
+
+        {serverError && (
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
+          >
+            <AlertCircle className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
+            <span className="text-sm text-red-600">{serverError}</span>
           </div>
+        )}
 
-          <div className="space-y-2">
-            <label htmlFor="email" className="text-label font-semibold text-text-primary block">
-              {tx("common.email")}
-            </label>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
+        {error && !serverError && (
+          <p className="text-sm text-red-600" role="alert">
+            {error}
+          </p>
+        )}
 
-          <div className="space-y-2">
-            <label htmlFor="password" className="text-label font-semibold text-text-primary block">
-              {tx("common.password")}
-            </label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+        <AuthFormField
+          id="full-name"
+          labelKey="common.name"
+          icon="user"
+          value={fullName}
+          onChange={setFullName}
+          autoComplete="name"
+          dir="auto"
+        />
 
-          <div className="space-y-2">
-            <label htmlFor="confirm-password" className="text-label font-semibold text-text-primary block">
-              {tx("common.confirmPassword")}
-            </label>
-            <Input
-              id="confirm-password"
-              type="password"
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-            />
-          </div>
+        <AuthFormField
+          id="email"
+          labelKey="common.email"
+          icon="mail"
+          type="email"
+          value={email}
+          onChange={setEmail}
+          autoComplete="email"
+          dir="ltr"
+        />
 
-          {error && (
-            <p className="text-sm text-error" role="alert">
-              {error}
-            </p>
-          )}
+        <AuthFormField
+          id="password"
+          labelKey="common.password"
+          icon="lock"
+          type="password"
+          value={password}
+          onChange={setPassword}
+          autoComplete="new-password"
+          toggleable
+          shown={showPassword}
+          onToggleShown={() => setShowPassword((s) => !s)}
+          dir="ltr"
+        />
+        <AuthPasswordStrength value={password} />
 
-          <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? tx("loading") : tx("common.createAccount")}
-          </Button>
-        </form>
-      )}
+        <AuthFormField
+          id="confirm-password"
+          labelKey="common.confirmPassword"
+          icon="lock"
+          type="password"
+          value={confirmPassword}
+          onChange={setConfirmPassword}
+          autoComplete="new-password"
+          toggleable
+          shown={showConfirmPassword}
+          onToggleShown={() => setShowConfirmPassword((s) => !s)}
+          dir="ltr"
+        />
 
-      {!checkEmail && (
-        <p className="text-caption text-text-muted text-center mt-6">
+        <div className="mt-1 flex items-start gap-2">
+          <input
+            id="terms"
+            type="checkbox"
+            required
+            checked={termsAgreed}
+            onChange={(e) => setTermsAgreed(e.target.checked)}
+            className="peer sr-only"
+          />
+          <span
+            className={cn(
+              "inline-block size-5 shrink-0 rounded-md border border-slate-300 transition-colors focus-within:ring-4 focus-within:ring-emerald-500/30",
+              termsAgreed
+                ? "bg-emerald-600 border-emerald-600"
+                : "bg-white"
+            )}
+          >
+            {termsAgreed && <Check className="size-3.5 text-white" />}
+          </span>
+          <label
+            htmlFor="terms"
+            className="text-sm text-slate-600 leading-relaxed cursor-pointer select-none"
+          >
+            <TermsAgreement />
+          </label>
+        </div>
+
+        <Button
+          type="submit"
+          className="mt-2 w-full h-12 rounded-xl bg-forest text-white font-semibold hover:bg-forest-800 focus-visible:ring-4 focus-visible:ring-emerald-500/30 transition-colors"
+          disabled={submitting}
+        >
+          {submitting ? tx("loading") : tx("common.createAccount")}
+        </Button>
+
+        <p className="mt-6 text-center text-sm text-slate-600">
           {tx("common.alreadyHaveAccount")}{" "}
-          <Link href="/login" className="text-primary font-medium hover:underline">
+          <Link
+            href="/login"
+            className="text-emerald-700 font-medium hover:underline"
+          >
             {tx("nav.signIn")}
           </Link>
         </p>
-      )}
+      </form>
     </AuthLayout>
   );
 }

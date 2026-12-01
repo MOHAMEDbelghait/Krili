@@ -30,7 +30,7 @@ export const CATEGORY_PRESENTATION: CategoryPresentation[] = [
       fr: "Outils et équipement quotidiens",
       ar: "أدوات ومعدات يومية",
     },
-    icon: "tool",
+    icon: "wrench",
   },
   {
     slug: "events",
@@ -39,7 +39,52 @@ export const CATEGORY_PRESENTATION: CategoryPresentation[] = [
       fr: "Matériel événementiel",
       ar: "معدات الفعاليات",
     },
-    icon: "calendar",
+    icon: "speaker",
+  },
+  {
+    slug: "camping",
+    label: {
+      en: "Camping & outdoor",
+      fr: "Camping et plein air",
+      ar: "التخييم والهواء الطلق",
+    },
+    icon: "tent",
+  },
+  {
+    slug: "sports",
+    label: {
+      en: "Sports & leisure",
+      fr: "Sports et loisirs",
+      ar: "الرياضة والترفيه",
+    },
+    icon: "bike",
+  },
+  {
+    slug: "electronics",
+    label: {
+      en: "Electronics",
+      fr: "Électronique",
+      ar: "الإلكترونيات",
+    },
+    icon: "laptop",
+  },
+  {
+    slug: "music",
+    label: {
+      en: "Musical instruments",
+      fr: "Instruments de musique",
+      ar: "الآلات الموسيقية",
+    },
+    icon: "guitar",
+  },
+  {
+    slug: "party",
+    label: {
+      en: "Party supplies",
+      fr: "Articles de fête",
+      ar: "لومسات الحفلات",
+    },
+    icon: "party-popper",
   },
 ];
 

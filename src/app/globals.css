@@ -3,11 +3,43 @@
 /* Krili Design System — Design Tokens (Tailwind v4 @theme) */
 
 /* --- Krili brand primitives (Forest & Emerald) --- */
+/* Forest, emerald and amber are pulled from the Krili logo. */
 :root {
-  --krili-forest: rgb(20, 69, 47);
-  --krili-emerald: rgb(31, 164, 75);
-  --krili-cream: rgb(250, 251, 249);
-  --krili-amber: rgb(224, 168, 59);
+  --krili-forest: rgb(20, 69, 47);      /* #14452F */
+  --krili-emerald: rgb(31, 164, 75);    /* #1FA44B */
+  --krili-amber: rgb(224, 168, 59);     /* #E0A83B (gold) */
+  --krili-cream: rgb(250, 251, 249);    /* #FAFBF9 */
+
+  /* Forest scale — lighter/darker shades for structure and depth. */
+  --krili-forest-50: #F0F4F1;
+  --krili-forest-100: #DCE7DF;
+  --krili-forest-200: #BFD0C4;
+  --krili-forest-500: #14452F;
+  --krili-forest-600: #0F3726;
+  --krili-forest-700: #0B291C;
+  --krili-forest-800: #0A2418;
+  --krili-forest-900: #071A12;
+
+  /* Emerald scale. */
+  --krili-emerald-50: #F0F8F1;
+  --krili-emerald-100: #DCEFE0;
+  --krili-emerald-500: #1FA44B;
+  --krili-emerald-600: #158A3A;
+  --krili-emerald-700: #047857;
+
+  /* Orange (attention, used sparingly). Darker shade used for text on white. */
+  --krili-orange-50: #FDFAF0;
+  --krili-orange-100: #FEEBCD;
+  --krili-orange-500: #F59E0B;
+  --krili-orange-600: #D97706;
+  --krili-orange-700: #B45309; /* text on white / dark bg contrast */
+  --krili-orange-900: #78350F;
+
+  /* Mint — pale section background. */
+  --krili-mint: #F0F7F3;
+
+  /* Offwhite — warm base background. */
+  --krili-offwhite: #FAFAF7;
 
   --krili-grad-brand: linear-gradient(
     135deg,
@@ -32,25 +64,44 @@
   --font-arabic: "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Brand colors --- */
-  --color-primary: var(--krili-forest);
-  --color-primary-hover: color-mix(in srgb, var(--krili-emerald) 72%, black);
+  --color-primary: var(--krili-forest-500);
+  --color-primary-hover: var(--krili-emerald-600);
   --color-primary-soft: #E2F2E8;
   --color-primary-disabled: #C3D8CA;
   --color-primary-text: #FFFFFF;
 
+  /* Forest shades (Tailwind: forest-500, forest-600, etc.) */
+  --color-forest: var(--krili-forest-500);
+  --color-forest-500: var(--krili-forest-500);
+  --color-forest-600: var(--krili-forest-600);
+  --color-forest-700: var(--krili-forest-700);
+  --color-forest-800: var(--krili-forest-800);
+
   /* --- Backgrounds & surfaces --- */
-  --color-background: var(--krili-cream);
+  --color-background: var(--krili-offwhite);
   --color-surface: #FFFFFF;
   --color-surface-soft: #F1F6F2;
   --color-surface-muted: #E7EFE9;
   --color-surface-dark: #1F2D27;
+
+  /* --- Section backgrounds (alternating rhythm) --- */
+  --color-bg-mint: var(--krili-mint);
+  --color-bg-offwhite: var(--krili-offwhite);
 
   /* --- Typography colors --- */
   --color-text-primary: #1E2B24;
   --color-text-secondary: #55645B;
   --color-text-muted: #87948B;
   --color-text-inverse: #FFFFFF;
-  --color-link: var(--krili-forest);
+  --color-link: var(--krili-forest-500);
+
+  /* --- Accent colors --- */
+  --color-emerald: var(--krili-emerald-500);
+  --color-emerald-700: var(--krili-emerald-700);
+  --color-emerald-soft: #E2F4E9;
+  --color-orange: var(--krili-orange-500);
+  --color-orange-text: var(--krili-orange-700);
+  --color-orange-soft: var(--krili-orange-50);
 
   /* --- Borders --- */
   --color-border: #E2E9E4;
@@ -58,7 +109,7 @@
   --color-border-strong: #CBD6CE;
 
   /* --- Semantic colors --- */
-  --color-success: var(--krili-emerald);
+  --color-success: var(--krili-emerald-500);
   --color-success-soft: #E2F4E9;
   --color-warning: #8F5E10;
   --color-warning-soft: #FBF0DA;
@@ -69,7 +120,7 @@
   --color-info-soft: #EAF2F9;
 
   /* --- Focus ring --- */
-  --color-ring: var(--krili-forest);
+  --color-ring: var(--krili-forest-500);
 
   /* --- Border radius --- */
   --radius-xs: 4px;
@@ -84,6 +135,7 @@
   --shadow-card-hover: 0 4px 16px rgba(30, 43, 36, 0.08);
   --shadow-dropdown: 0 8px 28px rgba(30, 43, 36, 0.12);
   --shadow-modal: 0 16px 48px rgba(30, 43, 36, 0.16);
+  --shadow-hero: 0 10px 30px rgba(20, 69, 47, 0.10);
 }
 
 /* Mirror directional icons in RTL without flipping their container */

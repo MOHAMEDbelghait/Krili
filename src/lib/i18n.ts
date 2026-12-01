@@ -65,6 +65,14 @@ export type TranslationKey =
   | "hero.subhead"
   | "hero.primaryCTA"
   | "hero.secondaryCTA"
+  | "hero.highlight"
+  | "hero.trust1.title"
+  | "hero.trust1.desc"
+  | "hero.trust2.title"
+  | "hero.trust2.desc"
+  | "hero.trust3.title"
+  | "hero.trust3.desc"
+  | "hero.visualAlt"
   | "categories.title"
   | "categories.subtitle"
   | "featured.title"
@@ -80,6 +88,13 @@ export type TranslationKey =
   | "owner.title"
   | "owner.subhead"
   | "owner.cta"
+  | "owner.mockCard.title"
+  | "owner.mockCard.thisMonth"
+  | "owner.mockCard.total"
+  | "owner.item1.label"
+  | "owner.item2.label"
+  | "owner.item3.label"
+  | "owner.item4.label"
   | "trust.title"
   | "trust.subhead"
   | "trust.item1.title"
@@ -90,6 +105,13 @@ export type TranslationKey =
   | "trust.item3.description"
   | "footer.tagline"
   | "footer.rights"
+  | "footer.followUs"
+  | "footer.contact"
+  | "footer.legal"
+  | "footer.social.facebook"
+  | "footer.social.instagram"
+  | "footer.social.x"
+  | "footer.social.linkedIn"
   | "listing.details"
   | "listing.requestRental"
   | "listing.requestSent"
@@ -140,10 +162,30 @@ export type TranslationKey =
   | "auth.invalidCredentials"
   | "auth.passwordMismatch"
   | "auth.genericError"
+  | "auth.benefit1.title"
+  | "auth.benefit1.desc"
+  | "auth.benefit2.title"
+  | "auth.benefit2.desc"
+  | "auth.benefit3.title"
+  | "auth.benefit3.desc"
+  | "auth.terms.agree"
+  | "auth.passwordHint"
+  | "auth.showPassword"
+  | "auth.errorEmailExists"
+  | "auth.strength.weak"
+  | "auth.strength.medium"
+  | "auth.strength.strong"
   | "nav.signUp"
   | "category.photography"
   | "category.tools"
   | "category.events"
+  | "category.camping"
+  | "category.sports"
+  | "category.electronics"
+  | "category.music"
+  | "category.party"
+  | "category.empty.title"
+  | "category.empty.desc"
   | "status.active"
   | "status.draft"
   | "status.sold"
@@ -781,10 +823,18 @@ const en: Translations = {
   "city": "City",
   "cityPlaceholder": "City or neighborhood",
   "whatAreYouLookingFor": "What are you looking for?",
-  "hero.headline": "Need something? Rent it nearby.",
+  "hero.headline": "Need something?",
   "hero.subhead": "Discover useful items around you and rent them directly from their owners.",
   "hero.primaryCTA": "Explore items",
   "hero.secondaryCTA": "List an item",
+  "hero.highlight": "Rent it nearby.",
+  "hero.trust1.title": "No online payment",
+  "hero.trust1.desc": "Settle with the owner at pickup",
+  "hero.trust2.title": "Prices upfront",
+  "hero.trust2.desc": "Daily rate shown before you request",
+  "hero.trust3.title": "Local owners",
+  "hero.trust3.desc": "Rent from neighbors nearby",
+  "hero.visualAlt": "Rentable items: drone, ladder, camera and speaker",
   "categories.title": "Popular categories",
   "categories.subtitle": "Browse items by category",
   "featured.title": "Featured listings",
@@ -800,6 +850,13 @@ const en: Translations = {
   "owner.title": "Earn from what you own",
   "owner.subhead": "List your rarely used items and earn extra income from neighbors who need them.",
   "owner.cta": "List your first item",
+  "owner.mockCard.title": "You earned",
+  "owner.mockCard.thisMonth": "this month",
+  "owner.mockCard.total": "Total",
+  "owner.item1.label": "Drone",
+  "owner.item2.label": "Ladder",
+  "owner.item3.label": "Camera",
+  "owner.item4.label": "Speaker",
   "trust.title": "Trust and safety",
   "trust.subhead": "Rent directly from owners nearby, with clear daily prices.",
   "trust.item1.title": "Pay the owner directly",
@@ -810,6 +867,13 @@ const en: Translations = {
   "trust.item3.description": "Rent from owners in Algiers, Oran, Constantine and beyond.",
   "footer.tagline": "Rent what you need. Share what you own.",
   "footer.rights": "© 2026 Krili. All rights reserved.",
+  "footer.followUs": "Follow us",
+  "footer.contact": "Contact us",
+  "footer.legal": "Legal",
+  "footer.social.facebook": "Facebook",
+  "footer.social.instagram": "Instagram",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "LinkedIn",
   "listing.details": "Listing details",
   "listing.requestRental": "Request rental",
   "listing.requestSent": "Request sent",
@@ -860,10 +924,30 @@ const en: Translations = {
   "auth.invalidCredentials": "Incorrect email or password.",
   "auth.passwordMismatch": "Passwords do not match.",
   "auth.genericError": "Something went wrong. Please try again.",
+  "auth.benefit1.title": "Free to join",
+  "auth.benefit1.desc": "Create an account and start renting in seconds.",
+  "auth.benefit2.title": "Pay on pickup",
+  "auth.benefit2.desc": "No online payment — settle with the owner at collection.",
+  "auth.benefit3.title": "Earn from unused items",
+  "auth.benefit3.desc": "List gear you rarely use and earn from neighbors.",
+  "auth.terms.agree": "I agree to the <TermsLink></TermsLink> and <PrivacyLink></PrivacyLink>",
+  "auth.passwordHint": "At least 6 characters",
+  "auth.showPassword": "Show password",
+  "auth.errorEmailExists": "An account with this email already exists. Try signing in instead.",
+  "auth.strength.weak": "Weak",
+  "auth.strength.medium": "Medium",
+  "auth.strength.strong": "Strong",
   "nav.signUp": "Sign up",
   "category.photography": "Photography equipment",
   "category.tools": "Everyday tools & equipment",
   "category.events": "Event equipment",
+  "category.camping": "Camping & outdoor",
+  "category.sports": "Sports & leisure",
+  "category.electronics": "Electronics",
+  "category.music": "Musical instruments",
+  "category.party": "Party supplies",
+  "category.empty.title": "No items in this category",
+  "category.empty.desc": "Check back later — new items are added regularly.",
   "status.active": "Active",
   "status.draft": "Draft",
   "status.sold": "Sold",
@@ -1461,6 +1545,14 @@ const fr: Translations = {
   "hero.subhead": "Découvrez des objets utiles autour de vous et louez-les directement auprès de leurs propriétaires.",
   "hero.primaryCTA": "Explorer les objets",
   "hero.secondaryCTA": "Publier un objet",
+  "hero.highlight": "Louez-le près de chez vous.",
+  "hero.trust1.title": "Aucun paiement en ligne",
+  "hero.trust1.desc": "Réglez avec le propriétaire lors du retrait",
+  "hero.trust2.title": "Prix affichés",
+  "hero.trust2.desc": "Le tarif journalier s'affiche avant votre demande",
+  "hero.trust3.title": "Propriétaires locaux",
+  "hero.trust3.desc": "Louez auprès de voisins près de chez vous",
+  "hero.visualAlt": "Objets à louer : drone, échelle, appareil photo et enceinte",
   "categories.title": "Catégories populaires",
   "categories.subtitle": "Parcourir les objets par catégorie",
   "featured.title": "Annonces à la une",
@@ -1476,6 +1568,13 @@ const fr: Translations = {
   "owner.title": "Gagnez avec ce que vous possédez",
   "owner.subhead": "Publiez vos objets rarement utilisés et gagnez un revenu supplémentaire auprès de voisins qui en ont besoin.",
   "owner.cta": "Publier votre premier objet",
+  "owner.mockCard.title": "Vous avez gagné",
+  "owner.mockCard.thisMonth": "ce mois-ci",
+  "owner.mockCard.total": "Total",
+  "owner.item1.label": "Drone",
+  "owner.item2.label": "Échelle",
+  "owner.item3.label": "Appareil photo",
+  "owner.item4.label": "Enceinte",
   "trust.title": "Confiance et sécurité",
   "trust.subhead": "Louez directement auprès de propriétaires proches, avec des prix journaliers clairs.",
   "trust.item1.title": "Payez le propriétaire directement",
@@ -1486,6 +1585,13 @@ const fr: Translations = {
   "trust.item3.description": "Louez auprès de propriétaires à Alger, Oran, Constantine et ailleurs.",
   "footer.tagline": "Louez ce dont vous avez besoin. Partagez ce que vous possédez.",
   "footer.rights": "© 2026 Krili. Tous droits réservés.",
+  "footer.followUs": "Suivez-nous",
+  "footer.contact": "Contactez-nous",
+  "footer.legal": "Mentions légales",
+  "footer.social.facebook": "Facebook",
+  "footer.social.instagram": "Instagram",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "LinkedIn",
   "listing.details": "Détails de l'annonce",
   "listing.requestRental": "Demander la location",
   "listing.requestSent": "Demande envoyée",
@@ -1536,10 +1642,30 @@ const fr: Translations = {
   "auth.invalidCredentials": "E-mail ou mot de passe incorrect.",
   "auth.passwordMismatch": "Les mots de passe ne correspondent pas.",
   "auth.genericError": "Une erreur est survenue. Veuillez réessayer.",
+  "auth.benefit1.title": "Gratuit",
+  "auth.benefit1.desc": "Créez un compte et louez en quelques secondes.",
+  "auth.benefit2.title": "Payer au retrait",
+  "auth.benefit2.desc": "Aucun paiement en ligne — réglez avec le propriétaire.",
+  "auth.benefit3.title": "Gagnez avec l'inutilisé",
+  "auth.benefit3.desc": "Louez ce que vous utilisez peu et gagnez.",
+  "auth.terms.agree": "J'accepte les <TermsLink></TermsLink> et la <PrivacyLink></PrivacyLink>",
+  "auth.passwordHint": "Au moins 6 caractères",
+  "auth.showPassword": "Afficher le mot de passe",
+  "auth.errorEmailExists": "Un compte avec cet e-mail existe déjà. Essayez de vous connecter.",
+  "auth.strength.weak": "Faible",
+  "auth.strength.medium": "Moyen",
+  "auth.strength.strong": "Fort",
   "nav.signUp": "S'inscrire",
   "category.photography": "Matériel photographique",
   "category.tools": "Outils et équipement quotidiens",
   "category.events": "Matériel événementiel",
+  "category.camping": "Camping et plein air",
+  "category.sports": "Sports et loisirs",
+  "category.electronics": "Électronique",
+  "category.music": "Instruments de musique",
+  "category.party": "Articles de fête",
+  "category.empty.title": "Aucun objet dans cette catégorie",
+  "category.empty.desc": "Revenez plus tard — de nouveaux objets sont ajoutés régulièrement.",
   "status.active": "Actif",
   "status.draft": "Brouillon",
   "status.sold": "Vendu",
@@ -2133,10 +2259,18 @@ const ar: Translations = {
   "city": "المدينة",
   "cityPlaceholder": "المدينة أو الحي",
   "whatAreYouLookingFor": "ماذا تبحث عن؟",
-  "hero.headline": "تحتاج إلى شيء؟ استأجره بالقرب منك.",
+  "hero.headline": "تحتاج إلى شيء؟.",
   "hero.subhead": "اكتشف العناصر المفيدة حولك واستأجرها مباشرة من ملاكها.",
   "hero.primaryCTA": "استكشف العناصر",
   "hero.secondaryCTA": "أضف عنصرًا",
+  "hero.highlight": "استأجره بالقرب منك.",
+  "hero.trust1.title": "لا دفع عبر الإنترنت",
+  "hero.trust1.desc": "سوِّ مع المالك عند الاستلام",
+  "hero.trust2.title": "أسعار واضحة",
+  "hero.trust2.desc": "يُعرض السعر اليومي قبل إرسال طلبك",
+  "hero.trust3.title": "مالكون محليون",
+  "hero.trust3.desc": "استأجر من جيرانك القريبين",
+  "hero.visualAlt": "عناصر قابلة للإيجار: طائرة وسُلَّم وكاميرا ومكبر صوت",
   "categories.title": "الفئات الشعبية",
   "categories.subtitle": "تصفح العناصر حسب الفئة",
   "featured.title": "الإعلانات المميزة",
@@ -2152,6 +2286,13 @@ const ar: Translations = {
   "owner.title": "اكسب من ما تملك",
   "owner.subhead": "أضف عناصرك نادر الاستخدام واربح دخلاً إضافيًا من الجيران الذين يحتاجون إليها.",
   "owner.cta": "أضف عنصرك الأول",
+  "owner.mockCard.title": "ربحت",
+  "owner.mockCard.thisMonth": "هذا الشهر",
+  "owner.mockCard.total": "المجموع",
+  "owner.item1.label": "طائرة",
+  "owner.item2.label": "سُلَّم",
+  "owner.item3.label": "كاميرا",
+  "owner.item4.label": "مكبر صوت",
   "trust.title": "الثقة والأمان",
   "trust.subhead": "استأجر مباشرة من مالكين قريبين، بأسعار يومية واضحة.",
   "trust.item1.title": "ادفع للمالك مباشرة",
@@ -2162,6 +2303,13 @@ const ar: Translations = {
   "trust.item3.description": "استأجر من مالكين في الجزائر ووهران وقسنطينة وغيرها.",
   "footer.tagline": "استأجر ما تحتاجه. شارك ما تملك.",
   "footer.rights": "© 2026 كريلي. جميع الحقوق محفوظة.",
+  "footer.followUs": "تابعونا",
+  "footer.contact": "اتصل بنا",
+  "footer.legal": "القانوني",
+  "footer.social.facebook": "فيسبوك",
+  "footer.social.instagram": "إنستغرام",
+  "footer.social.x": "X",
+  "footer.social.linkedIn": "لينكد إن",
   "listing.details": "تفاصيل الإعلان",
   "listing.requestRental": "طلب إيجار",
   "listing.requestSent": "تم إرسال الطلب",
@@ -2212,10 +2360,30 @@ const ar: Translations = {
   "auth.invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   "auth.passwordMismatch": "كلمتا المرور غير متطابقتين.",
   "auth.genericError": "حدث خطأ ما. حاول مرة أخرى.",
+  "auth.benefit1.title": "مجاني للانضمام",
+  "auth.benefit1.desc": "أنشئ حسابًا في ثوانٍ وابدأ في الاستئجار على الفور.",
+  "auth.benefit2.title": "ادفع للمالك عند الاستلام",
+  "auth.benefit2.desc": "لا دفع عبر الإنترنت — سدد للمالك عند استلام العنصر.",
+  "auth.benefit3.title": "اربح من أغراض لا تستخدمها",
+  "auth.benefit3.desc": "أدرج أجهزتك نادر الاستخدام واربح دخلاً إضافيًا من الجيران.",
+  "auth.terms.agree": "أوافق على <TermsLink></TermsLink> و <PrivacyLink></PrivacyLink>",
+  "auth.passwordHint": "6 أحرف على الأقل",
+  "auth.showPassword": "إظهار كلمة المرور",
+  "auth.errorEmailExists": "هناك حساب مسجل بهذا البريد الإلكتروني بالفعل. حاول تسجيل الدخول بدلاً من ذلك.",
+  "auth.strength.weak": "ضعيف",
+  "auth.strength.medium": "متوسط",
+  "auth.strength.strong": "قوي",
   "nav.signUp": "إنشاء حساب",
   "category.photography": "معدات التصوير",
   "category.tools": "أدوات ومعدات يومية",
   "category.events": "معدات الفعاليات",
+  "category.camping": "التخييم والهواء الطلق",
+  "category.sports": "الرياضة والترفيه",
+  "category.electronics": "الإلكترونيات",
+  "category.music": "الآلات الموسيقية",
+  "category.party": "لومسات الحفلات",
+  "category.empty.title": "لا توجد عناصر في هذه الفئة",
+  "category.empty.desc": "عد لاحقًا — تتم إضافة عناصر جديدة بشكل منتظم.",
   "status.active": "نشط",
   "status.draft": "مسودة",
   "status.sold": "مباع",
