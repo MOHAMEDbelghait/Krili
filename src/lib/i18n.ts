@@ -162,6 +162,16 @@ export type TranslationKey =
   | "auth.invalidCredentials"
   | "auth.passwordMismatch"
   | "auth.genericError"
+  | "auth.benefit1.title"
+  | "auth.benefit1.desc"
+  | "auth.benefit2.title"
+  | "auth.benefit2.desc"
+  | "auth.benefit3.title"
+  | "auth.benefit3.desc"
+  | "auth.terms.agree"
+  | "auth.passwordHint"
+  | "auth.showPassword"
+  | "auth.errorEmailExists"
   | "nav.signUp"
   | "category.photography"
   | "category.tools"
@@ -904,6 +914,16 @@ const en: Translations = {
   "auth.invalidCredentials": "Incorrect email or password.",
   "auth.passwordMismatch": "Passwords do not match.",
   "auth.genericError": "Something went wrong. Please try again.",
+  "auth.benefit1.title": "Free to join",
+  "auth.benefit1.desc": "Create an account in seconds and start renting right away.",
+  "auth.benefit2.title": "Pay the owner on pickup",
+  "auth.benefit2.desc": "No online payment — settle with the owner when you collect the item.",
+  "auth.benefit3.title": "Earn from items you don't use",
+  "auth.benefit3.desc": "List your rarely used gear and make extra income from neighbors.",
+  "auth.terms.agree": "I agree to the <TermsLink>Terms of service</TermsLink> and <PrivacyLink>Privacy policy</Privacy policy>",
+  "auth.passwordHint": "At least 6 characters",
+  "auth.showPassword": "Show password",
+  "auth.errorEmailExists": "An account with this email already exists. Try signing in instead.",
   "nav.signUp": "Sign up",
   "category.photography": "Photography equipment",
   "category.tools": "Everyday tools & equipment",
@@ -1602,6 +1622,16 @@ const fr: Translations = {
   "auth.invalidCredentials": "E-mail ou mot de passe incorrect.",
   "auth.passwordMismatch": "Les mots de passe ne correspondent pas.",
   "auth.genericError": "Une erreur est survenue. Veuillez réessayer.",
+  "auth.benefit1.title": "Gratuit",
+  "auth.benefit1.desc": "Créez un compte en quelques secondes et commencez à louer immédiatement.",
+  "auth.benefit2.title": "Payez le propriétaire au retrait",
+  "auth.benefit2.desc": "Aucun paiement en ligne — réglez avec le propriétaire lors du retrait.",
+  "auth.benefit3.title": "Gagnez avec ce que vous n'utilisez pas",
+  "auth.benefit3.desc": "Publiez vos objets rarement utilisés et gagnez un revenu supplémentaire.",
+  "auth.terms.agree": "J'accepte les <TermsLink>Conditions d'utilisation</TermsLink> et la <PrivacyLink>Politique de confidentialité</PrivacyLink>",
+  "auth.passwordHint": "Au moins 6 caractères",
+  "auth.showPassword": "Afficher le mot de passe",
+  "auth.errorEmailExists": "Un compte avec cet e-mail existe déjà. Essayez de vous connecter.",
   "nav.signUp": "S'inscrire",
   "category.photography": "Matériel photographique",
   "category.tools": "Outils et équipement quotidiens",
@@ -2199,7 +2229,7 @@ const ar: Translations = {
   "city": "المدينة",
   "cityPlaceholder": "المدينة أو الحي",
   "whatAreYouLookingFor": "ماذا تبحث عن؟",
-  "hero.headline": "تحتاج إلى شيء؟ استأجره بالقرب منك.",
+  "hero.headline": "تحتاج إلى شيء؟.",
   "hero.subhead": "اكتشف العناصر المفيدة حولك واستأجرها مباشرة من ملاكها.",
   "hero.primaryCTA": "استكشف العناصر",
   "hero.secondaryCTA": "أضف عنصرًا",
@@ -2300,6 +2330,16 @@ const ar: Translations = {
   "auth.invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   "auth.passwordMismatch": "كلمتا المرور غير متطابقتين.",
   "auth.genericError": "حدث خطأ ما. حاول مرة أخرى.",
+  "auth.benefit1.title": "مجاني للانضمام",
+  "auth.benefit1.desc": "أنشئ حسابًا في ثوانٍ وابدأ في الاستئجار على الفور.",
+  "auth.benefit2.title": "ادفع للمالك عند الاستلام",
+  "auth.benefit2.desc": "لا دفع عبر الإنترنت — سدد للمالك عند استلام العنصر.",
+  "auth.benefit3.title": "اربح من أغراض لا تستخدمها",
+  "auth.benefit3.desc": "أدرج أجهزتك نادر الاستخدام واربح دخلاً إضافيًا من الجيران.",
+  "auth.terms.agree": "أوافق على <TermsLink>شروط الخدمة</TermsLink> و <PrivacyLink>سياسة الخصوصية</PrivacyLink>",
+  "auth.passwordHint": "6 أحرف على الأقل",
+  "auth.showPassword": "إظهار كلمة المرور",
+  "auth.errorEmailExists": "هناك حساب مسجل بهذا البريد الإلكتروني بالفعل. حاول تسجيل الدخول بدلاً من ذلك.",
   "nav.signUp": "إنشاء حساب",
   "category.photography": "معدات التصوير",
   "category.tools": "أدوات ومعدات يومية",
