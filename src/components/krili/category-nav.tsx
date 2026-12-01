@@ -65,7 +65,6 @@ export function CategoryNav({
               onClick={() => onSelect?.(cat.slug)}
               aria-pressed={isSelected}
               className={chipClass(isSelected)}
-              snap-start
             >
               <Icon className="h-4 w-4 shrink-0" />
               <span>{cat.label[locale] ?? cat.name}</span>
